@@ -8,7 +8,7 @@ tags:
 ---
 
 
-The form every play in a collection follows. Consistency of form is what lets readers scan a collection by situation, and what makes the [Is It a Playbook](/playbooks/creating-playbooks/artefacts/is-it-a-playbook/) test cheap to run.
+The form every play in a collection follows. Consistent structure is what lets readers scan by situation, and what makes the [Is It a Playbook](/playbooks/creating-playbooks/artefacts/is-it-a-playbook/) test quick to run.
 
 
 ## Play: [name the action, as a verb phrase]
@@ -17,7 +17,7 @@ The form every play in a collection follows. Consistency of form is what lets re
 **Owner:** [who answers for this play]
 **Last tested:** [date of the most recent real use]
 
-**When:** [the situation the reader is standing in. What they would be seeing, not the topic. If this takes more than three sentences, the play may be two plays.]
+**When:** [the situation the reader is standing in. What they would be seeing, not the topic. If this takes more than three sentences, you may have two plays.]
 
 **The action:** [what to do. Short. If the action is the longest section, the play is probably a procedure in disguise.]
 
@@ -25,13 +25,13 @@ The form every play in a collection follows. Consistency of form is what lets re
 
 **Signals:** [how the reader would know it is working. Observable within weeks. Not "alignment", not "buy-in".]
 
-**When not to:** [the conditions under which this play does not apply, or applies with a different variant. Mandatory. A play without this section is an instruction.]
+**When not to:** [the conditions under which this play does not apply, or applies with a different variant. Mandatory—a play without this section is an instruction.]
 
 **Instance:** [one to three sentences of the real run this play was extracted from, anonymised as needed. If you cannot write this section, the play has not earned its place.]
 
 
 ## Notes on using the template
 
-Write the instance and the when first. Those are the sections that fail when a play is being written from hope, so writing them first surfaces the problem before the effort is sunk.
+Write the Instance and When sections first. Those are the parts that fall apart when a play is being written from hope, so starting there surfaces the problem before you sink time into the rest.
 
-The status field does the governance work. A play enters as provisional, becomes tested when uses by people other than the author confirm it, and retires in the open with its reasons attached. Candidate-status plays live in the candidate list, not the collection.
+The status field handles the governance tracking. A play enters as provisional, moves to tested once people other than the author confirm it in use, and retires in the open with its reasons attached. Candidate-status plays stay in the candidate list rather than the main collection.
