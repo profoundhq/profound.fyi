@@ -9,6 +9,6 @@ tags:
 
 ## 2026-07-09
 
-Initial version. Eight sections across the sense, extract, codify, publish, and govern lifecycle, with two artefacts: the Is It a Playbook test and the Play Template.
+Initial version. Nine sections covering the core thesis, definition, lifecycle (sense, extract, codify, publish, format and access, govern), and open questions, plus five artefacts: the Is It a Playbook test, the Play Template, Worked Examples, intro slides, and a 90-minute remote training session.
 
 Status: provisional throughout. The first three external uses are the test suite.

@@ -7,15 +7,15 @@ tags:
 ---
 
 
-These are the parts I have not resolved. They are here because a playbook that admits its gaps is more trustworthy than one that pads them.
+These are the parts I haven't resolved yet. They are here because a playbook that admits its gaps is easier to trust than one that papers over them.
 
 ## Solo versus organisational collections
 
-This playbook's centre of gravity is organisational: multiple teams, multiple authors, a real problem spreading improvements between teams. The solo practitioner's collection is the simplest case, where sense, extract, and codify apply fully but govern collapses to a single person's discipline. I do not yet know whether the improvement-to-standard loop has a meaningful solo form or whether solo governance is just honesty with a changelog.
+This playbook leans organisational: multiple teams, multiple authors, and a real need to move improvements across team boundaries. A solo practitioner's collection is simpler—sense, extract, and codify all apply, while govern collapses into one person's discipline. I don't yet know whether the improvement-to-standard loop has a meaningful solo equivalent, or if solo governance is just honesty plus a changelog.
 
 ## The evidence threshold
 
-Three uses is the default bar throughout this playbook for both codification and improvement proposals. It is a rule of thumb I have not tested. Higher-risk plays probably deserve a higher bar and cheap reversible plays a lower one, but I have not worked out how to state that without making the bar negotiable in exactly the situations where negotiation is most tempting.
+Three uses is the default bar throughout this playbook for both codification and improvement proposals, and it is still an untested rule of thumb. Higher-risk plays probably warrant a higher bar and cheap, reversible plays a lower one. However, I haven't worked out how to state that without making the threshold negotiable in the exact moments where people are most tempted to bend it.
 
 ## What a library owes its forks
 
@@ -23,8 +23,8 @@ When a variation is a fork rather than an improvement, the honest answer is a se
 
 ## Playbooks and AI-assisted practice
 
-Plays are, in effect, prompts with a situation, an action, and signals. Whether a well-codified play library becomes directly operable by agents, and what that does to the extraction discipline when the practice being codified is itself partly agentic, is an open question I am actively inside rather than observing.
+Plays are, in effect, prompts with a situation, an action, and signals. Whether a well-codified play library becomes directly operable by agents—and what that does to the extraction discipline when the practice itself is partly agentic—is an open question I am still in the middle of rather than looking back on.
 
 ## Measurement
 
-The signals in individual plays are observable. What I lack is a good signal for the health of a collection as a whole, beyond the negative checks: no retired plays means no governance, uniform dates mean a museum piece. A positive collection-level health signal would change how govern is practised.
+The signals inside individual plays are observable. What I still lack is a good positive signal for the health of a collection as a whole, beyond the negative checks (no retired plays means no governance; uniform dates mean a museum piece). Having a positive collection-level health signal would change how govern is practised.
