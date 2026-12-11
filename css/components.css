@@ -1322,3 +1322,69 @@
 .tf-statement-meta { display: block; }
 
 .tf-about { max-width: var(--measure); }
+
+/* Big Five personality test (reuses the cs- and lc- survey styles) -------- */
+
+.bf-traits {
+  display: grid;
+  gap: var(--space-6);
+  margin: var(--space-5) 0 var(--space-6);
+  max-width: var(--measure);
+}
+
+.bf-trait {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--colour-rule);
+}
+
+.bf-trait h3 { margin-bottom: var(--space-1); }
+
+.bf-score { margin-top: 0; }
+
+.bf-scale {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr 6.5rem;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  font-size: var(--type-small);
+  color: var(--colour-muted);
+}
+
+.bf-scale .bf-end:last-child { text-align: right; }
+
+.bf-track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--colour-rule);
+}
+
+.bf-marker {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: var(--colour-fg);
+}
+
+.bf-summary {
+  font-size: var(--type-small);
+  color: var(--colour-muted);
+}
+
+.bf-notes dt {
+  font-weight: 600;
+  margin-top: var(--space-2);
+}
+
+.bf-notes dd { margin: 0; }
+
+.bf-questions-label {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.bf-questions { margin-top: 0; }
