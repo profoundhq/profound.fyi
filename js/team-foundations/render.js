@@ -3,14 +3,9 @@
 // by whoever creates a survey.
 import { BAND_LABELS, FOUNDATIONS, band } from "./survey.js";
 
-export const API = "/api/team-surveys";
+import { API, copyButtons, el, forgetSurvey as forget, saveSurvey as save, savedSurveys as list } from "../team-surveys/client.js";
 
-export function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
-  for (const child of children) if (child != null && child !== false) node.append(child);
-  return node;
-}
+export { API, el };
 
 const percent = (score) => `${(((score - 1) / 4) * 100).toFixed(1)}%`;
 
@@ -86,49 +81,11 @@ export function renderFocus(textTarget, listTarget, focus, who, linksTarget) {
   }
 }
 
-export function copyButtons(root) {
-  root.querySelectorAll("[data-tf-copy]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const input = document.getElementById(button.dataset.tfCopy);
-      try {
-        await navigator.clipboard.writeText(input.value);
-        button.textContent = "Copied";
-      } catch {
-        input.select();
-        button.textContent = "Press Ctrl+C or Cmd+C";
-      }
-      setTimeout(() => { button.textContent = "Copy"; }, 2500);
-    });
-  });
-}
-
-// Team surveys this browser created, so the results link is not lost.
-const MINE_KEY = "profound-team-foundations-surveys";
-
-export function savedSurveys() {
-  try {
-    const list = JSON.parse(window.localStorage.getItem(MINE_KEY) || "[]");
-    return Array.isArray(list) ? list.filter((s) => s && s.id && s.key && s.name) : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveSurvey(survey) {
-  try {
-    window.localStorage.setItem(MINE_KEY, JSON.stringify([survey, ...savedSurveys().filter((s) => s.id !== survey.id)]));
-  } catch {
-    // Storage blocked: the links on screen are the only copy.
-  }
-}
-
-export function forgetSurvey(id) {
-  try {
-    window.localStorage.setItem(MINE_KEY, JSON.stringify(savedSurveys().filter((s) => s.id !== id)));
-  } catch {
-    // Nothing to forget.
-  }
-}
+const KIND = "team-foundations";
+export const savedSurveys = () => list(KIND);
+export const saveSurvey = (survey) => save(KIND, survey);
+export const forgetSurvey = (id) => forget(KIND, id);
+export { copyButtons };
 
 export const answerLink = (id) => `${location.origin}/tools/team-foundations/?team=${encodeURIComponent(id)}`;
 export const resultsLink = (id, key) => `${location.origin}/tools/team-foundations/results/#${id}.${key}`;

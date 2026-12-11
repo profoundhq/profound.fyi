@@ -9,6 +9,35 @@ permalink: /tools/communication-styles/
   <p>Pick the side of each pair that sounds more like you. Three minutes — you'll see your style and how to flex toward people who don't share it.</p>
 </section>
 
+<p class="tf-banner" data-cs-banner hidden></p>
+
+<section class="tf-team" data-cs-team aria-labelledby="cs-team-heading" hidden>
+  <h2 id="cs-team-heading">Do it with your team</h2>
+  <p>Create a team map and send everyone the link. Each person takes the assessment and gives the name they want shown, and the map shows where everyone sits, so you can see how to work with each other.</p>
+  <form class="tf-create" data-cs-create>
+    <label for="cs-team-name">Team name</label>
+    <input type="text" id="cs-team-name" name="name" maxlength="80" required autocomplete="off" placeholder="For example: Payments platform team">
+    <button type="submit" class="cs-submit">Create a team map</button>
+    <p class="tf-status" aria-live="polite" data-cs-create-status></p>
+  </form>
+  <div class="tf-links" data-cs-links hidden>
+    <h3>Your links for <span data-cs-links-name></span></h3>
+    <div class="tf-link">
+      <label for="cs-answer-link">Send this to your team</label>
+      <div class="tf-link-row"><input type="text" id="cs-answer-link" readonly data-cs-answer-link><button type="button" class="tf-copy" data-copy="cs-answer-link">Copy</button></div>
+      <p class="tf-hint">Everyone with this link can take the assessment and see the team map.</p>
+    </div>
+    <div class="tf-link">
+      <label for="cs-manage-link">Keep this one: it can remove people and delete the map</label>
+      <div class="tf-link-row"><input type="text" id="cs-manage-link" readonly data-cs-manage-link><button type="button" class="tf-copy" data-copy="cs-manage-link">Copy</button></div>
+    </div>
+  </div>
+  <div class="tf-mine" data-cs-mine hidden>
+    <h3>Team maps you created in this browser</h3>
+    <ul data-cs-mine-list></ul>
+  </div>
+</section>
+
 <p class="cs-restore-prompt" hidden><a href="#" data-cs-restore>Restore your last answers</a></p>
 
 <form id="cs-form" class="cs-form" novalidate>
@@ -60,8 +89,14 @@ permalink: /tools/communication-styles/
 
   <div class="cs-form-footer">
     <p class="cs-counter" aria-live="polite"><span data-cs-counter>0</span> of 18 answered</p>
+    <div class="tf-link cs-person-name" data-cs-name hidden>
+      <label for="cs-person-name">Your name, as your team will see it</label>
+      <input type="text" id="cs-person-name" maxlength="40" autocomplete="given-name">
+      <p class="tf-hint">Your team will see this name next to your style. A first name or initials is fine. You can remove yourself from the map later.</p>
+    </div>
     <button type="submit" class="cs-submit" data-cs-submit disabled aria-describedby="cs-submit-help">See your style</button>
     <p id="cs-submit-help" class="cs-submit-help">Answer all 18 items to see your result.</p>
+    <p class="tf-status" aria-live="polite" data-cs-send-status></p>
   </div>
 </form>
 
