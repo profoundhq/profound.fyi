@@ -30,7 +30,7 @@ export const STYLE_COPY = {
     selfBestAt: "Cutting through ambiguity, holding the line on outcomes, moving fast, delegating clearly.",
     selfPrefer: "Brevity and clarity. Options rather than open questions. People who get to the point and let you lead.",
     bestAt: "Cutting through ambiguity, holding the line on outcomes, moving fast.",
-    flexToward: "When working with a Controller/Director, be brief, be clear, and lead with results. Skip the small talk — bring options, not open questions."
+    flexToward: "When working with a Controller/Director, be brief, be clear, and lead with results. Skip the small talk. Bring options, not open questions."
   },
   Thinker: {
     missing: "careful analysis, checking the detail, and questioning assumptions",
