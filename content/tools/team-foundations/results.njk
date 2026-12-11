@@ -1,0 +1,49 @@
+---
+layout: layouts/page.njk
+title: "Team results"
+description: "A team's results from the team foundations survey."
+permalink: /tools/team-foundations/results/
+robots: noindex
+eleventyExcludeFromCollections: true
+crumbParent: { name: "Team foundations survey", url: /tools/team-foundations/ }
+---
+
+<p class="tf-status" aria-live="polite" data-tf-results-status>Loading the team's results…</p>
+<noscript><p>The team's results need JavaScript.</p></noscript>
+
+<div data-tf-team-results hidden>
+  <p class="section-intro" data-tf-results-intro></p>
+
+  <div data-tf-waiting hidden>
+    <p data-tf-waiting-text></p>
+    <p>Send this link to your team: <a data-tf-answer-link></a></p>
+  </div>
+
+  <div data-tf-summary hidden>
+    <h2>Where the team stands</h2>
+    <p>Each score is the team's average, from 1 (strongly disagree) to 5 (strongly agree). Below 3.5 needs work. The shaded band shows the range from the lowest to the highest individual score, and the line marks the average. They are in the model's order, from the foundation up.</p>
+    <dl class="lc-scores tf-team-scores" data-tf-team-scores></dl>
+
+    <h2>Where to start</h2>
+    <p data-tf-team-focus></p>
+    <ul data-tf-team-ideas></ul>
+
+    <h2>The statements that scored lowest</h2>
+    <ol class="tf-statements" data-tf-lowest></ol>
+
+    <div data-tf-divided-section hidden>
+      <h2>Where people disagree most</h2>
+      <p>On these statements, people answered very differently. A wide split is often worth more discussion than a low average: some people may see something the others do not.</p>
+      <ol class="tf-statements" data-tf-divided></ol>
+    </div>
+
+    <h2>Talking about it as a team</h2>
+    <p>Share these results with the whole team, not only the scores but the lowest and most divided statements. Ask what people had in mind when they answered, and agree one thing to try for the area to start with. Run the survey again in a few months to see whether it has moved.</p>
+  </div>
+
+  <h2>Deleting the survey</h2>
+  <p>Deleting removes the survey and every answer for good. The links will stop working.</p>
+  <p><button type="button" class="tf-delete" data-tf-delete>Delete this survey</button> <span class="tf-status" aria-live="polite" data-tf-delete-status></span></p>
+</div>
+
+<script type="module" src="/js/team-foundations/results.js"></script>

@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `scripts/sync-laws.sh [source-path]` — sync Software Laws from the vault (`Projects/Profound/Software Laws`) into `content/laws/` (one-way). Each note goes through `scripts/laws-transform.mjs`: layouts map to `laws-*`, the card's `## Front` moves into a `front:` field, and tier link lists become an ordered `entries:` field. Icons are `images/laws/<slug>.svg` (extracted from the printed deck; entries without one show a lettered disc)
 - `npm test` — Node test runner over `tests/`. Netlify runs it before every build (`npm test && npm run build && npm run check:built`), so a failing test blocks the deploy. The script lists files with shell globs because Node 20 (what Netlify uses) does not expand `**` in `node --test`
 - `npm run check:built` — after a build, checks the machine-readable files: every law and playbook page's Markdown parses, `/laws.json` and `/playbooks.json` are complete, and each agent skill's digest in the index matches its served `SKILL.md`. Netlify and CI both run it
-- `GA_ID=G-91HQ81WR67 npm run build && npm run check:csp` — loads six key pages (talk, home with analytics accepted, deck, both tools, law) in Chromium with the headers from `netlify.toml`, and fails on any CSP violation. `npm run check:csp -- <url>` checks a deployed site instead, such as a deploy preview. The analytics hit is intercepted, so checks never count as visits. Needs network access and Playwright (not a dependency, CI installs it). `npm test` also fails if a template adds a third-party `<script>` or `<iframe>` host the CSP does not allow
+- `GA_ID=G-91HQ81WR67 npm run build && npm run check:csp` — loads seven key pages (talk, home with analytics accepted, deck, the three tools, law) in Chromium with the headers from `netlify.toml`, and fails on any CSP violation. `npm run check:csp -- <url>` checks a deployed site instead, such as a deploy preview. The analytics hit is intercepted, so checks never count as visits. Needs network access and Playwright (not a dependency, CI installs it). `npm test` also fails if a template adds a third-party `<script>` or `<iframe>` host the CSP does not allow
 
 ## CI and deploys
 
@@ -104,6 +104,16 @@ Every skill name carries the `profound-` prefix so it does not clash with other 
 - `robots` in frontmatter emits `<meta name="robots">` (e.g. `robots: noindex` on `404.md`). A `noindex` page gets no JSON-LD
 - Breadcrumbs: `partials/breadcrumbs.njk` shows the trail, and the JSON-LD `BreadcrumbList` repeats it, only on pages at least two levels below home, so the two always match. Set `crumbParent: { name, url }` (site-relative) to add a step between section and page, as `content/laws/entries/entries.11tydata.js` does for tiers
 - Root files: `robots.txt` (with `Content-Signal`), `llms.txt`, `/.well-known/security.txt` (renews `Expires` each build), and `/.well-known/gpc.json` are Nunjucks templates in `content/`. Static files in `public/` copy to the site root. Security headers and the CSP live in `netlify.toml`, so any new third-party script, frame, or font origin needs adding there. `lib/netlify-headers.js` reads them for the tests and `check:csp`
+
+### Team surveys (the one server-side part)
+
+The site is static except for team surveys on `/tools/team-foundations/`. `netlify/functions/team-survey.mjs` serves `/api/team-surveys/*` and stores surveys and answers in Netlify Blobs (store `team-surveys`). The routes and rules live in `lib/team-survey-api.js`, which takes any store with `get`, `setJSON`, `list`, and `delete`, so `tests/team-foundations/api.test.js` runs it against `memoryStore()` with no Netlify. Pin `@netlify/blobs` to a version that supports Node 20 (11.x needs Node 22).
+
+- A survey has a public id (answer link `?team=<id>`) and a secret key (results link `/tools/team-foundations/results/#<id>.<key>`). Only a hash of the key is stored, and the key travels in the `Authorization` header, never in a URL the server sees
+- Each answer is its own blob, so simultaneous answers cannot overwrite each other. Nothing about the person answering is stored
+- Results return only averages, ranges, and answer counts, and nothing until `MIN_RESPONSES` (3) people have answered
+- The statements and scoring are in `js/team-foundations/survey.js`, shared by the page, `_data/teamFoundations.js`, and the function, so all three validate the same way
+- `npm run dev` does not run functions. Use `npx netlify dev` to try the team flow locally
 
 ### CSS / JS
 

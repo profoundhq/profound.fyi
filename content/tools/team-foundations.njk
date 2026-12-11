@@ -1,0 +1,109 @@
+---
+layout: layouts/page.njk
+title: "Team foundations survey"
+description: "Twenty-four statements on six foundations of an effective team, drawing on Patrick Lencioni's model and Google's Project Aristotle. Run it with your team to see what to build on and where to start."
+permalink: /tools/team-foundations/
+order: 30
+---
+
+<section class="cs-intro">
+  <p>Twenty-four statements about how your team works together. They cover six foundations of an effective team: psychological safety, healthy conflict, clarity and commitment, dependability and accountability, meaning, and impact and results. It takes about five minutes. Answer for your team as it is now, not as you would like it to be.</p>
+  <p>Take it on your own to see your view, or run it with your team to see what everyone thinks the team does well and where it could grow.</p>
+</section>
+
+<p class="tf-banner" data-tf-banner hidden></p>
+
+<section class="tf-team" data-tf-team aria-labelledby="tf-team-heading" hidden>
+  <h2 id="tf-team-heading">Run it with your team</h2>
+  <p>Give your team a name and you get two links. Send the first to everyone on the team. Keep the second to yourself: it shows the team's results once at least {{ teamFoundations.minResponses }} people have answered.</p>
+  <form class="tf-create" data-tf-create>
+    <label for="tf-team-name">Team name</label>
+    <input type="text" id="tf-team-name" name="name" maxlength="80" required autocomplete="off" placeholder="For example: Payments platform team">
+    <button type="submit" class="cs-submit">Create a team survey</button>
+    <p class="tf-status" aria-live="polite" data-tf-create-status></p>
+  </form>
+
+  <div class="tf-links" data-tf-links hidden>
+    <h3>Your links for <span data-tf-links-name></span></h3>
+    <div class="tf-link">
+      <label for="tf-answer-link">Send this to your team</label>
+      <div class="tf-link-row"><input type="text" id="tf-answer-link" readonly data-tf-answer-link><button type="button" class="tf-copy" data-tf-copy="tf-answer-link">Copy</button></div>
+    </div>
+    <div class="tf-link">
+      <label for="tf-results-link">Keep this one: your team's results</label>
+      <div class="tf-link-row"><input type="text" id="tf-results-link" readonly data-tf-results-link><button type="button" class="tf-copy" data-tf-copy="tf-results-link">Copy</button></div>
+      <p class="tf-hint">Anyone with this link can see the results and delete the survey. It is saved in this browser too, but bookmark it or keep it somewhere safe.</p>
+    </div>
+  </div>
+
+  <div class="tf-mine" data-tf-mine hidden>
+    <h3>Team surveys you created in this browser</h3>
+    <ul data-tf-mine-list></ul>
+  </div>
+</section>
+
+<form id="tf-form" class="cs-form" novalidate>
+  {% for dim in teamFoundations.foundations %}
+  <section class="lc-dimension" aria-labelledby="tf-dim-{{ dim.id }}">
+    <h2 id="tf-dim-{{ dim.id }}">{{ dim.name }}</h2>
+    <p class="lc-dimension-summary">{{ dim.summary }}</p>
+    <ol class="cs-items" start="{{ dim.questions[0].id }}">
+      {% for q in dim.questions %}
+      <li class="lc-item">
+        <fieldset>
+          <legend class="lc-statement"><span class="lc-number">{{ q.id }}.</span> {{ q.text }}</legend>
+          <div class="lc-scale-row">
+            <span class="lc-scale-end" aria-hidden="true">Disagree</span>
+            <div class="cs-scale">
+              {% for label in teamFoundations.scale %}
+              <label class="cs-scale-option">
+                <input type="radio" name="q{{ q.id }}" value="{{ loop.index }}">
+                <span class="visually-hidden">{{ label }}</span>
+                <span class="cs-scale-dot" aria-hidden="true"></span>
+              </label>
+              {% endfor %}
+            </div>
+            <span class="lc-scale-end" aria-hidden="true">Agree</span>
+          </div>
+        </fieldset>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+
+  <div class="cs-form-footer">
+    <p class="cs-counter" aria-live="polite"><span data-tf-counter>0</span> of {{ teamFoundations.total }} answered</p>
+    <button type="submit" class="cs-submit" data-tf-submit disabled aria-describedby="tf-submit-help">See your view</button>
+    <p id="tf-submit-help" class="cs-submit-help">Answer all {{ teamFoundations.total }} statements to see your view.</p>
+    <p class="tf-status" aria-live="polite" data-tf-send-status></p>
+  </div>
+</form>
+
+<section id="tf-results" class="cs-results" aria-live="polite" hidden>
+  <p class="tf-sent" data-tf-sent hidden></p>
+  <h2>Your view of the team</h2>
+  <p>Each score is an average from 1 (strongly disagree) to 5 (strongly agree). Below 3.5 is a foundation that needs work. They are in the model's order, from the foundation up.</p>
+  <dl class="lc-scores" data-tf-scores></dl>
+
+  <h3>Where to start</h3>
+  <p data-tf-focus></p>
+  <ul data-tf-ideas></ul>
+
+  <p class="cs-actions"><a href="#" data-tf-reset>Start over</a></p>
+</section>
+
+<section class="tf-about" aria-labelledby="tf-about-heading">
+  <h2 id="tf-about-heading">How the model works</h2>
+  <p>The six foundations draw on two models that agree on where to start. Patrick Lencioni describes a pyramid: trust lets people disagree openly, open disagreement leads to decisions people really commit to, commitment means people can hold each other to account, and accountability keeps everyone focused on shared results. Google's Project Aristotle studied more than 180 of its own teams and found that psychological safety mattered more than anything else, followed by dependability, structure and clarity, meaning, and impact.</p>
+  <p>So the foundations run from safety at the base to results at the top. Start with the lowest foundation that needs work, even if a higher one scores worse, because the ones above depend on it.</p>
+
+  <h2>What is stored</h2>
+  <p>On your own, your answers stay in your browser and nothing is sent anywhere. In a team survey, your answers are sent to this site and stored with the team's survey, without your name or anything else about you. The person with the results link sees only averages, ranges, and how many people chose each answer, and only once at least {{ teamFoundations.minResponses }} people have answered. They can delete the survey and every answer at any time.</p>
+</section>
+
+<footer class="cs-credit">
+  <p>Based on Patrick Lencioni, <cite>The Five Dysfunctions of a Team</cite> (Jossey-Bass, 2002), turned round to describe what a cohesive team does, and Julia Rozovsky, <cite>The five keys to a successful Google team</cite> (Google re:Work, 2015). The statements and suggestions are written for this site. This is not either source's own assessment, and it is not connected with Lencioni, The Table Group, Wiley, or Google.</p>
+</footer>
+
+<script type="module" src="/js/team-foundations/app.js"></script>

@@ -16,5 +16,8 @@
     "@11ty/eleventy": "^3.0.0",
     "@marp-team/marp-core": "^4.4.0",
     "gray-matter": "4.0.3"
+  },
+  "dependencies": {
+    "@netlify/blobs": "10.7.13"
   }
 }
