@@ -1,0 +1,89 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: instruments
+  size: 1
+  alias: instrument
+  addAllPagesToCollections: true
+permalink: "/tools/instruments/{{ instrument.slug }}/"
+crumbParent:
+  name: Instruments
+  url: /tools/instruments/
+thirdParty: true
+eleventyComputed:
+  title: "{{ instrument.title }}"
+  description: "{{ instrument.purpose | truncate(155) }}"
+---
+{% set position = pagination.pageNumber %}
+{% set previousInstrument = instruments[position - 1] if position > 0 else null %}
+{% set nextInstrument = instruments[position + 1] if position + 1 < instruments.length else null %}
+<article class="page instrument">
+  <h1>{{ instrument.title }}</h1>
+  {% if instrument.purpose %}<p class="instrument-lead">{{ instrument.purpose }}</p>{% endif %}
+
+  <dl class="instrument-facts">
+    {% if instrument.authors %}<div><dt>Author</dt><dd>{{ instrument.authors }}</dd></div>{% endif %}
+    {% if instrument.items %}<div><dt>Items</dt><dd>{{ instrument.items }}</dd></div>{% endif %}
+  </dl>
+
+  {% if instrument.files.length %}
+  <h2>The instrument</h2>
+  <ul class="instrument-files">
+    {% for file in instrument.files %}
+    {% if file.kind == "PDF" %}
+    <li><a href="{{ file.url }}" target="_blank" rel="noopener">{{ file.name }}</a> <span class="meta">PDF{% if file.converted %} made from the Word original{% endif %}, {{ file.kb }} KB, opens in a new tab</span></li>
+    {% else %}
+    <li><a href="{{ file.url }}" download>{{ file.name }}</a> <span class="meta">{% if file.kind == "Word" and loop.index > 1 and instrument.files[loop.index0 - 1].converted %}Word original, for editing or exact layout{% else %}{{ file.kind }}{% endif %}, {{ file.kb }} KB, downloads</span></li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if not instrument.complete %}
+  <p class="instrument-note">The archive did not save the full MIDSS page for this instrument. This summary comes from the MIDSS search results.</p>
+  {% endif %}
+
+  {% if instrument.background.length %}
+  <h2>Background</h2>
+  {% for para in instrument.background %}<p>{{ para }}</p>{% endfor %}
+  {% endif %}
+
+  {% if instrument.psychometrics.length %}
+  <h2>Psychometrics</h2>
+  {% for para in instrument.psychometrics %}<p>{{ para }}</p>{% endfor %}
+  {% endif %}
+
+  {% if instrument.references.length %}
+  <h2>Key references</h2>
+  <ul class="instrument-references">
+    {% for ref in instrument.references %}<li>{{ ref }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if instrument.other.length %}
+  <h2>Other information</h2>
+  {% for para in instrument.other %}<p>{{ para }}</p>{% endfor %}
+  {% endif %}
+
+  <h2>Source</h2>
+  <ul>
+    {% for link in instrument.originalLinks %}<li><a href="{{ link }}" rel="noopener noreferrer">Original web link</a> (may no longer work)</li>{% endfor %}
+    {% if instrument.doi %}<li>MIDSS record: <a href="{{ instrument.doi }}" rel="noopener noreferrer">{{ instrument.doi }}</a></li>{% endif %}
+    <li><a href="{{ instrument.archiveUrl }}" rel="noopener noreferrer">The MIDSS page in the Internet Archive</a></li>
+  </ul>
+
+  <nav class="prev-next" aria-label="Instruments">
+    {% if previousInstrument %}
+      <a class="prev" href="/tools/instruments/{{ previousInstrument.slug }}/"><span class="label">Previous</span>{{ previousInstrument.title }}</a>
+    {% else %}<span class="prev"></span>{% endif %}
+    {% if nextInstrument %}
+      <a class="next" href="/tools/instruments/{{ nextInstrument.slug }}/"><span class="label">Next</span>{{ nextInstrument.title }}</a>
+    {% else %}<span class="next"></span>{% endif %}
+  </nav>
+
+  <p class="license-notice">
+    This instrument belongs to its authors. It is republished from <a href="/tools/instruments/">MIDSS</a>, the Measurement Instrument Database for the Social Sciences, as archived in 2021.
+    Check the authors' terms and cite the key references before you use it.
+    To ask for a change or removal, contact <a href="https://www.linkedin.com/in/benedictsteele/">Benedict Steele</a>.
+  </p>
+</article>

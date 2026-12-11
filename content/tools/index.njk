@@ -5,13 +5,22 @@ tags: []
 eleventyExcludeFromCollections: true
 permalink: /tools/
 ---
-<p class="section-intro">Small, focused tools you can take in a few minutes. Useful for solo reflection or as a starting point for workshop conversations.</p>
+<p class="section-intro">Small, focused tools you can take in a few minutes, and a library of research instruments for when you need to measure something properly. Useful for solo reflection, as a starting point for workshop conversations, or for running a survey with a team.</p>
 
+<h2>Self-assessments</h2>
 <ul class="tools-grid">
 {% for entry in collections.tools %}
   <li class="tools-grid-card">
-    <h2><a href="{{ entry.url }}">{{ entry.data.title }}</a></h2>
+    <h3><a href="{{ entry.url }}">{{ entry.data.title }}</a></h3>
     {% if entry.data.description %}<p>{{ entry.data.description }}</p>{% endif %}
   </li>
 {% endfor %}
 </ul>
+
+<h2>Instruments</h2>
+<p class="section-intro">{{ instruments.length }} questionnaires and scales from the social sciences, from team psychological safety to quality of life, rebuilt from the MIDSS archive. Each one says what it measures and how well it has been tested, and most include the instrument to download.</p>
+<form class="instrument-filter" action="/tools/instruments/" method="get">
+  <label for="tools-instrument-search">Search the instruments</label>
+  <input type="search" id="tools-instrument-search" name="q" autocomplete="off" placeholder="For example: psychological safety, communication, team">
+</form>
+<p><a href="/tools/instruments/">Browse all instruments from A to Z</a></p>

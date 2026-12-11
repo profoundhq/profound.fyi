@@ -1,0 +1,53 @@
+---
+layout: layouts/page.njk
+title: Instruments
+description: "Over 300 questionnaires and scales for the social sciences, from team psychological safety to quality of life, rebuilt from the MIDSS archive."
+permalink: /tools/instruments/
+tags: []
+updated: 2026-12-11
+---
+<p class="section-intro">Questionnaires and scales for measuring things in the social sciences, from team psychological safety to quality of life. Each entry says what the instrument measures, how well it has been tested, and where it was published. Most include the instrument itself to download.</p>
+
+<h2>Where these come from</h2>
+<p>MIDSS, the Measurement Instrument Database for the Social Sciences, collected instruments from their authors from 2012 onwards. The site has since gone offline. This collection is rebuilt from the copies saved in the <a href="https://web.archive.org/web/2021/https://www.midss.org/">Internet Archive</a>, so it shows each instrument as it was then. Some have been revised or re-validated since, so check the original paper before you use one with a client.</p>
+<p>Some entries have no download because the archive never saved the file. A few have only the summary that MIDSS showed in its search results.</p>
+
+<form class="instrument-filter" role="search" data-instrument-filter hidden>
+  <label for="instrument-search">Search the instruments</label>
+  <input type="search" id="instrument-search" name="q" autocomplete="off" placeholder="For example: psychological safety, communication, team">
+  <p class="instrument-filter-hint">Searches every part of each entry, including the background and references. US and UK spellings both work.</p>
+  <label class="instrument-filter-check"><input type="checkbox" id="instrument-has-file"> Only instruments with a download</label>
+  <p class="instrument-filter-count" aria-live="polite" data-instrument-count></p>
+</form>
+
+<ol class="collection-list instrument-list instrument-results" data-instrument-results hidden></ol>
+
+<div data-instrument-list data-total="{{ instruments.length }}" data-index="/tools/instruments/search.json">
+<p class="instrument-letters" aria-label="Jump to a letter">
+{%- for letter, group in instruments | groupby("letter") %}<a href="#letter-{{ letter }}">{{ letter }}</a> {% endfor -%}
+</p>
+
+{% for letter, group in instruments | groupby("letter") %}
+<section class="instrument-group" data-instrument-group>
+  <h2 id="letter-{{ letter }}">{{ letter }}</h2>
+  <ul class="collection-list instrument-list">
+  {% for instrument in group %}
+    <li data-instrument data-has-file="{{ 'yes' if instrument.files.length else 'no' }}">
+      <h3><a href="/tools/instruments/{{ instrument.slug }}/">{{ instrument.title }}</a></h3>
+      {% if instrument.purpose %}<p>{{ instrument.purpose | truncate(220) }}</p>{% endif %}
+      <p class="meta">
+        {%- if instrument.authors %}{{ instrument.authors | truncate(90) }}{% endif -%}
+        {%- if instrument.items %} · {{ instrument.items }} items{% endif -%}
+        {%- if instrument.files.length %} · {{ instrument.files | fileKinds | join(", ") }}{% endif -%}
+      </p>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+</div>
+
+<h2>Copyright</h2>
+<p>Each instrument belongs to its authors. Cite the key references when you use one, and check the authors' terms first, as some instruments need permission or a licence for commercial use. If you are an author and want an entry changed or removed, contact <a href="https://www.linkedin.com/in/benedictsteele/">Benedict Steele</a>.</p>
+
+<script type="module" src="/js/instruments/app.js"></script>

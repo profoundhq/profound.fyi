@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="site-inner">
     <span>Made with 🧡 🌳 🫖 &amp; 🤖 by Benedict Steele</span>
-    <span>Licensed under <a href="{{ site.license }}" rel="license noopener noreferrer">CC BY-SA 4.0</a>.</span>
+    <span>{% if thirdParty %}Site text licensed under <a href="{{ site.license }}" rel="license noopener noreferrer">CC BY-SA 4.0</a>. The instrument on this page belongs to its authors.{% else %}Licensed under <a href="{{ site.license }}" rel="license noopener noreferrer">CC BY-SA 4.0</a>.{% endif %}</span>
     <span class="site-footer-links">
       <a href="/privacy/">Privacy</a>
       {% if site.gaId %}<button type="button" class="link-button" data-consent-open hidden>Cookie settings</button>{% endif %}

@@ -700,16 +700,19 @@
   padding: var(--space-4);
 }
 
-.tools-grid-card h2 {
+.tools-grid-card h2,
+.tools-grid-card h3 {
   margin: 0 0 var(--space-2);
   font-size: var(--type-large);
 }
 
-.tools-grid-card h2 a {
+.tools-grid-card h2 a,
+.tools-grid-card h3 a {
   text-decoration: none;
 }
 
-.tools-grid-card h2 a:hover {
+.tools-grid-card h2 a:hover,
+.tools-grid-card h3 a:hover {
   text-decoration: underline;
 }
 
@@ -1067,4 +1070,152 @@
     box-shadow: none;
     print-color-adjust: exact;
   }
+}
+
+/* Instruments: the MIDSS collection */
+.instrument-filter {
+  max-width: var(--measure);
+  margin: var(--space-6) 0 var(--space-4);
+}
+
+.instrument-filter label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.instrument-filter input[type="search"] {
+  width: 100%;
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--colour-muted);
+  border-radius: 4px;
+}
+
+.instrument-filter .instrument-filter-check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: 400;
+  margin-top: var(--space-3);
+}
+
+.instrument-filter-count {
+  color: var(--colour-muted);
+  font-size: var(--type-small);
+  margin: var(--space-2) 0 0;
+  min-height: 1.5em;
+}
+
+.instrument-letters {
+  max-width: var(--measure);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.instrument-group h2 {
+  max-width: var(--measure);
+  margin-top: var(--space-6);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--colour-fg);
+}
+
+.instrument-list {
+  margin: 0;
+}
+
+.instrument-list h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--type-large);
+}
+
+.instrument-list h3 a {
+  text-decoration: none;
+}
+
+.instrument-list h3 a:hover {
+  text-decoration: underline;
+}
+
+.instrument-list p {
+  margin: 0;
+}
+
+.instrument-lead {
+  font-size: var(--type-large);
+  max-width: var(--measure);
+}
+
+.instrument-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-5) 0;
+}
+
+.instrument-facts dt {
+  color: var(--colour-muted);
+  font-size: var(--type-small);
+}
+
+.instrument-facts dd {
+  margin: 0;
+}
+
+.instrument-files {
+  list-style: none;
+  padding: 0;
+}
+
+.instrument-files li {
+  border: 1px solid var(--colour-rule);
+  border-radius: 4px;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-2);
+  max-width: var(--measure);
+}
+
+.instrument-files .meta {
+  color: var(--colour-muted);
+  font-size: var(--type-small);
+  margin-left: var(--space-2);
+}
+
+.instrument-note {
+  max-width: var(--measure);
+  border-left: 3px solid var(--colour-rule);
+  padding-left: var(--space-4);
+  color: var(--colour-muted);
+}
+
+.instrument-references li {
+  margin-bottom: var(--space-2);
+}
+
+.instrument-filter-hint {
+  color: var(--colour-muted);
+  font-size: var(--type-small);
+  margin: var(--space-2) 0 0;
+}
+
+.instrument-results {
+  margin-top: var(--space-4);
+}
+
+.instrument-list .instrument-snippet {
+  color: var(--colour-muted);
+  font-size: var(--type-small);
+  margin-top: var(--space-1);
+}
+
+.instrument-snippet-label {
+  font-weight: 600;
+}
+
+.instrument-snippet mark {
+  background: #fff3b0;
+  color: var(--colour-fg);
+  padding: 0 1px;
 }
