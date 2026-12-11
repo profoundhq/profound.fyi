@@ -1219,3 +1219,106 @@
   color: var(--colour-fg);
   padding: 0 1px;
 }
+
+/* Team foundations survey (reuses the cs- and lc- survey styles) --------- */
+
+.tf-banner {
+  max-width: var(--measure);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--colour-fg);
+  background: var(--colour-rule);
+  margin-bottom: var(--space-5);
+}
+
+.tf-team {
+  max-width: var(--measure);
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--colour-rule);
+}
+
+.tf-create label,
+.tf-link label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.tf-create input,
+.tf-link input {
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--colour-muted);
+  border-radius: 4px;
+  width: 100%;
+  max-width: 28rem;
+  margin-bottom: var(--space-3);
+  box-sizing: border-box;
+}
+
+.tf-create button { display: block; }
+
+.tf-link + .tf-link { margin-top: var(--space-4); }
+
+.tf-link-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.tf-link-row input { margin-bottom: 0; }
+
+.tf-copy,
+.tf-delete {
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--colour-fg);
+  background: transparent;
+  color: var(--colour-fg);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tf-hint,
+.tf-status,
+.tf-statement-meta {
+  font-size: var(--type-small);
+  color: var(--colour-muted);
+}
+
+.tf-sent {
+  font-weight: 600;
+  max-width: var(--measure);
+}
+
+.tf-band { font-weight: 600; }
+.tf-needs-work .tf-band { color: #a33a1f; }
+
+.tf-bar { position: relative; }
+
+.tf-bar .tf-range {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--colour-muted);
+  opacity: 0.45;
+  min-width: 2px;
+}
+
+.tf-bar .tf-mean {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--colour-fg);
+}
+
+.tf-team-scores .cs-subscore-bar { height: 12px; }
+
+.tf-statements li + li { margin-top: var(--space-3); }
+
+.tf-statement-meta { display: block; }
+
+.tf-about { max-width: var(--measure); }

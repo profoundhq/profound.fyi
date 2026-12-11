@@ -20,6 +20,7 @@ const PAGES = [
   ["deck", "/playbooks/beat-network/overview/"],
   ["tool", "/tools/communication-styles/"],
   ["survey tool", "/tools/learning-culture/?a=44444444444444444444444444444444444444444444444"],
+  ["team survey", "/tools/team-foundations/"],
   ["law", "/laws/solid/"],
 ];
 
