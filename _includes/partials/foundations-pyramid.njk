@@ -1,0 +1,14 @@
+{#- The six team foundations as a pyramid, base first in the list and at the
+    bottom on screen. js/team-foundations/render.js builds the same markup
+    for results, with each layer shaded by its score. -#}
+<div class="tf-pyramid-wrap">
+  <div class="tf-pyramid-arrow" aria-hidden="true"><span>Each builds on the one below</span></div>
+  <div>
+    <ol class="tf-pyramid" aria-label="The six foundations, from the base up">
+      {%- for f in teamFoundations.foundations %}
+      <li style="--i: {{ loop.index0 }}">{{ f.name }}</li>
+      {%- endfor %}
+    </ol>
+    <p class="tf-pyramid-start" aria-hidden="true">Start here</p>
+  </div>
+</div>

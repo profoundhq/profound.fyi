@@ -85,3 +85,24 @@ test("answers round-trip, and anything malformed is rejected", () => {
   assert.equal(decodeAnswers("6".repeat(24)), null);
   assert.equal(decodeAnswers(undefined), null);
 });
+
+test("every foundation links to pages that exist on the site", async () => {
+  const { existsSync, readFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const root = join(import.meta.dirname, "..", "..");
+  const instruments = JSON.parse(readFileSync(join(root, "_data", "instruments.json"), "utf8")).map((i) => i.slug);
+  for (const f of FOUNDATIONS) {
+    assert.ok(f.links.length >= 3, f.id);
+    for (const { title, url } of f.links) {
+      assert.ok(title && !title.includes(";"), url);
+      const parts = url.split("/").filter(Boolean);
+      let found;
+      if (parts[0] === "continuous-learning") found = existsSync(join(root, "content", "continuous-learning", `${parts[1]}.md`));
+      else if (parts[0] === "playbooks" && parts.length === 2) found = existsSync(join(root, "content", "playbooks", parts[1], "index.njk"));
+      else if (parts[0] === "playbooks") found = existsSync(join(root, "content", "playbooks", parts[1], `${parts[2]}.md`));
+      else if (parts[0] === "tools" && parts[1] === "instruments") found = instruments.includes(parts[2]);
+      else if (parts[0] === "tools") found = existsSync(join(root, "content", "tools", `${parts[1]}.njk`));
+      assert.ok(found, `${f.id} links to ${url}, which does not exist`);
+    }
+  }
+});

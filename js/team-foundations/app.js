@@ -2,7 +2,7 @@
 // it scores one person's answers in the browser and offers to create a team
 // survey. With ?team=<id> it sends the answers to that team's survey too.
 import { QUESTIONS, focusArea, encodeAnswers, scoreResponse } from "./survey.js";
-import { API, answerLink, copyButtons, el, renderFocus, renderScores, resultsLink, saveSurvey, savedSurveys } from "./render.js";
+import { API, answerLink, copyButtons, el, renderFocus, renderPyramid, renderScores, resultsLink, saveSurvey, savedSurveys } from "./render.js";
 
 const TOTAL = QUESTIONS.length;
 const answeredKey = (id) => `profound-team-foundations-answered-${id}`;
@@ -44,8 +44,10 @@ function recalled(key) {
 
 function showResults(results, answers, sentTo) {
   const scores = scoreResponse(answers);
+  const focus = focusArea(scores);
+  renderPyramid(results.querySelector("[data-tf-pyramid]"), scores, focus.id);
   renderScores(results.querySelector("[data-tf-scores]"), scores);
-  renderFocus(results.querySelector("[data-tf-focus]"), results.querySelector("[data-tf-ideas]"), focusArea(scores), " in your view");
+  renderFocus(results.querySelector("[data-tf-focus]"), results.querySelector("[data-tf-ideas]"), focus, " in your view", results.querySelector("[data-tf-links]"));
   const sent = results.querySelector("[data-tf-sent]");
   sent.hidden = !sentTo;
   if (sentTo) sent.textContent = `Thank you. Your answers have gone to ${sentTo}'s survey, without your name. Below is your own view, which only you can see.`;
