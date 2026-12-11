@@ -1,148 +1,164 @@
 ---
 title: "The Adoption Sequence"
 order: 40
-updated: 2026-05-02
+updated: 2026-10-08
 tags:
   - agentic-ai-for-teams
 ---
 
 
-Adoption should be sequenced deliberately, not left to emerge organically. The following sequence is adapted from Bryan Finster's work on delivery improvement and applied to the specific context of Agentic AI adoption.
+**Mainly for:** CTOs and coaches. The paragraphs marked "At the team level" are for engineering teams.
+
+Adoption should be sequenced deliberately instead of left to emerge. The sequence below adapts Bryan Finster's work on delivery improvement to Agentic AI adoption.
 
 ## Step 1: Clarify the work
 
-Before introducing any agentic tooling, clarify what the team actually does and how work flows through their system. Use value stream mapping to expose handoffs, unclear ownership, missing tests, undocumented contracts, and invisible dependencies.
+Before introducing any agentic tooling, work out what the team actually does and how work flows through its system. Use value stream mapping to expose handoffs, unclear ownership, missing tests, undocumented contracts, and hidden dependencies.
 
-This step serves two purposes. First, it creates the baseline against which you measure whether Agentic AI is actually helping. Without it, you cannot distinguish "we feel faster" from "we are delivering more value." Second, it surfaces the delivery discipline gaps that must be addressed before agents can be safely trusted with autonomy.
+This step does two jobs. It creates the baseline for judging whether agents help. Without it, you cannot tell "we feel faster" from "we deliver more value." It also surfaces the gaps in delivery discipline that must close before agents can be trusted with autonomy.
 
-This is not a heavyweight assessment. A single value stream mapping session with the team, focused on a representative piece of work from idea to production, will surface enough. The output is a shared understanding of where work gets stuck, where quality is at risk, and where the team's practices have gaps.
+The assessment can be light. One value stream mapping session with the team, following a representative piece of work from idea to production, will surface enough. The output is a shared picture of where work gets stuck, where quality is at risk, and where practice has gaps.
 
-**At the team level:** the clarify step also names the team's current mode (solo-mediated, shared-context, pair-with-agent, or orchestrated multi-agent) and the practices it has or lacks. This is not a separate assessment. It emerges from the same value stream conversation. If work stalls in code review because agent-authored pull requests are being reviewed line-by-line, the team lacks the agent-aware code review practice. If each developer is running their own agent with no shared context, the team is in solo-mediated mode by default rather than by choice. Naming these is the first step toward deciding whether the current mode and practices are adequate for the work the team is actually doing.
+**At the team level,** the same conversation names the team's current mode (solo-mediated, shared-context, pair-with-agent, or orchestrated multi-agent) and the practices it has or lacks. If work stalls in code review because agent-authored pull requests are reviewed line by line, the team lacks agent-aware code review. If everyone runs their own agent with no shared context, the team is solo-mediated by default. Naming these is the first step towards deciding whether the current mode and practices suit the work.
 
 ## Step 2: Harden the guardrails
 
-Address the gaps surfaced in step 1 before introducing agentic tooling at scale. The specific investments depend on what the value stream mapping revealed, but typically span two categories: engineering foundations and agentic safety.
+Close the gaps from step 1 before introducing agentic tooling at scale. What to invest in depends on what the mapping found, and usually falls into two categories: engineering foundations and agentic safety.
 
 ### Engineering foundations
 
-**Test coverage.** Not 100% coverage for its own sake, but sufficient coverage of critical paths that an agent producing incorrect code will be caught before it reaches production. The tests become the safety net that makes agent autonomy possible.
+**Test coverage.** Coverage of critical paths good enough that incorrect agent code is caught before production. A coverage percentage is beside the point. These tests are the safety net that makes agent autonomy possible.
 
-**CI/CD maturity.** Continuous integration that actually runs on every change. Deployment pipelines that gate on test results. The ability to deploy frequently and roll back quickly. Without this, agent-produced code has no safe path to production.
+**CI/CD maturity.** Continuous integration that runs on every change, deployment pipelines that gate on test results, and the ability to deploy often and roll back quickly. Without these, agent-produced code has no safe route to production.
 
-**Observability.** The ability to see what is happening in production, detect anomalies, and trace problems to their source. When agents produce code at volume, some of it will have subtle problems that tests miss. Observability is the second safety net.
+**Observability.** The ability to see what production is doing, detect anomalies, and trace problems to their source. At volume, some agent code will have subtle problems that tests miss. Observability is the second safety net.
 
-**API contracts.** Clear, documented, versioned interfaces between services. When agents operate across service boundaries, they need explicit contracts to work from. Undocumented APIs become fragile points of failure at agent speed.
+**API contracts.** Clear, documented, versioned interfaces between services. Agents working across service boundaries need explicit contracts, and undocumented APIs break quickly at agent speed.
 
 ### Agentic safety
 
-When agents operate with increasing autonomy, a second category of guardrails becomes essential. These are organisational decisions, not implementation details - someone in the organisation must own the policy, not just the tooling.
+As agents gain autonomy, a second category of guardrail becomes essential. These are organisational decisions. Someone has to own the policy as well as the tooling.
 
-**Sandboxing.** Agents that execute code, run tests, or interact with infrastructure should operate in sandboxed environments with bounded permissions. Products like Daytona, Runloop, and similar provide container-based isolation for agent workloads. The organisational question is: what can an agent touch, and what is the blast radius if it acts incorrectly? Without explicit sandboxing decisions, the blast radius defaults to whatever permissions the developer has - which, for agents running with skipped permissions, is everything the developer can access.
+**Sandboxing.** Agents that execute code, run tests, or touch infrastructure should run in sandboxed environments with bounded permissions. Products such as Daytona and Runloop provide container-based isolation. The organisational question is what an agent can touch and how far the damage spreads if it acts wrongly. Without an explicit decision, the agent gets whatever permissions the developer has, which for an agent running with skipped permissions means everything the developer can reach.
 
-**Data leak prevention.** Code sent to inference providers leaves the organisation's control boundary. Managed enterprise tiers typically offer data handling agreements. Free tiers and personal accounts may not, and some providers use free-tier inputs for model training. The organisational guardrail is: which data is permitted to leave the boundary, via which providers, under which contractual terms? This is a security and compliance decision, not a developer convenience decision.
+**Data leak prevention.** Code sent to an inference provider leaves the organisation's control. Enterprise tiers usually come with data handling agreements. Free tiers and personal accounts may not, and some providers train on free-tier inputs. The guardrail is a decision about which data may leave, through which providers, and on what contractual terms. Security and compliance own it.
 
-**Inference provider resilience.** Your inference provider is a single point of failure. If the provider goes down, agent-assisted workflows stop. At the try stage this is an inconvenience. At the scale and optimise stages it is a delivery risk. Organisations should decide whether they need automated failover between providers, and if so, how that interacts with their data handling and contract constraints. The twelve-factor principle (backing services as attached resources) applies directly: if your agent workflow is coupled to a single provider, you have a reliability problem.
+**Inference provider resilience.** The inference provider is a single point of failure. If it goes down, agent-assisted work stops. During the try stage that is an inconvenience. During scale and optimise it is a delivery risk. Decide whether you need automated failover between providers, and how that fits your data handling and contract constraints. The twelve-factor principle of treating backing services as attached resources applies directly. A workflow coupled to one provider has a reliability problem.
 
-**Prompt injection and adversarial inputs.** Agents that process external inputs - user data, uploaded files, third-party API responses - are vulnerable to prompt injection: inputs crafted to override the agent's instructions. This is not a theoretical risk. The organisational guardrail is: which agents process untrusted inputs, and what validation or sanitisation exists between the input and the agent's context? Policy enforcement frameworks (such as AWS Bedrock Agent Core policies or equivalent) provide runtime guardrails that constrain agent behaviour regardless of input.
+**Prompt injection and adversarial inputs.** Agents that process external inputs, such as user data, uploaded files, or third-party API responses, can be manipulated by inputs crafted to override their instructions. This is a real risk. The guardrail is knowing which agents handle untrusted input and what validation sits between that input and the agent's context. Runtime policy frameworks, such as AWS Bedrock AgentCore policies or equivalents, constrain agent behaviour whatever the input.
 
-**Shadow IT.** If the organisation does not provide managed agentic tooling, developers will find their own. Free-tier and personal-account agent use introduces three specific risks: data leak risk (code sent to third-party inference providers without organisational data handling agreements), training data risk (some providers use free-tier inputs for model training), and governance blindness (the organisation cannot audit or manage what it does not know about). Providing managed access is partly a security measure. The guardrail is not "prevent all use" - that is unenforceable - but "provide a managed alternative that is good enough that unsanctioned use is unnecessary." This risk becomes acute during the scale phase of organisational rollout, when broad access decisions are being made.
+**Shadow IT.** If the organisation does not provide managed agentic tooling, developers will find their own. Unsanctioned free-tier and personal-account use brings three risks: code sent to providers without data handling agreements, inputs used for model training, and an organisation that cannot audit or manage what it does not know about. Banning all use is unenforceable. The workable guardrail is a managed option good enough that nobody needs the unsanctioned one. The risk peaks during the scale stage of rollout, when broad access decisions are made.
 
-**Audit and provenance.** Agent actions should produce durable audit trails: what was invoked, what inputs it received, what outputs it produced, and what it modified. This is the prerequisite for any governance, incident investigation, or compliance reporting. Without it, the organisation is operating agents in a logging vacuum. The level of audit granularity required depends on the organisation's regulatory context and risk appetite - not every team needs the same level of tracing - but the decision should be explicit rather than defaulting to "no tracing."
+**Model and configuration changes.** When a provider updates a model, or a team changes its agent configuration, agent behaviour changes. Treat it like a dependency upgrade. Decide what has to be checked, such as evals, a sample of recent tasks, or mutation scores, before agents work at the same autonomy again.
 
-### The guardrail investment as trust infrastructure
+**Dependencies and secrets.** Agents add packages and handle credentials. Dependency scanning and secret scanning should run on every change, and the organisation should decide whether agents may add new dependencies without review.
 
-These guardrails - both engineering foundations and agentic safety - are not obstacles to adoption. They are the infrastructure that makes trust possible. The stage 2-to-3 transition in the maturity model (supervised to trusted) depends on exactly this investment. An organisation that cannot articulate its sandboxing policy, data handling boundaries, and provider resilience posture is an organisation that should not be granting agents unsupervised autonomy, regardless of how capable the individual developers are.
+**Licensing and ownership.** Someone has to decide the organisation's position on the licensing and ownership of generated code, and whether provider terms cover it. That decision usually sits with legal. The engineering guardrail is making sure it has been made and that teams know it.
 
-This step often feels like a delay. Teams want the new tools now. But hardening guardrails is the work that makes everything after it safe. Without it, you are amplifying whatever is already broken - and now you are also amplifying it with network access, code execution permissions, and external API calls.
+**Audit and provenance.** Agent actions should leave durable records of what was invoked, with what inputs, producing what outputs, and changing what. Governance, incident investigation, and compliance reporting all depend on this. How much detail you need depends on regulatory context and risk appetite. Not every team needs the same tracing, but the level should be decided explicitly.
 
-**At the team level:** while the organisation hardens its guardrails, the team should establish the practices that depend on team-level agreement rather than on organisational infrastructure. Shared spec authorship, agent-aware code review, and retrospectives covering agent-authored work are all accessible regardless of organisational stage and build the team capability that step 3 will begin to exercise. Treating these as a parallel workstream rather than a sequential one to organisational hardening typically halves the elapsed time to useful adoption.
+### Guardrails as trust infrastructure
+
+Both kinds of guardrail are what make trust possible. The transition from O2 to O3 in the [maturity model](/playbooks/agentic-ai-for-teams/maturity-models/) depends on exactly this investment. An organisation that cannot state its sandboxing policy, data handling boundaries, and provider resilience position should not be giving agents unsupervised autonomy, however capable its developers are.
+
+This step often feels like a delay, because teams want the new tools now. Without it, agents amplify whatever is already broken, and now with network access, code execution, and external API calls.
+
+**At the team level,** while the organisation hardens its guardrails, the team can establish the practices that rest on its own agreements. Shared spec authorship, agent-aware code review, and retrospectives covering agent-authored work are available at any organisational stage, and they build the capability step 3 will start to exercise. Our working hypothesis is that running this in parallel with organisational hardening shortens the time to useful adoption considerably. We have not measured how much.
 
 ## Step 3: Ease delivery
 
-Introduce agentic tooling in bounded, low-risk contexts with clear success criteria. Start with the least consequential code in the most well-tested part of the system. Let the team build experience and confidence with agent collaboration before expanding the scope.
+Introduce agentic tooling in bounded, low-risk contexts with clear success criteria. Start with the least consequential code in the best-tested part of the system, and let the team build experience before widening the scope.
 
-Measure whether the introduction actually shifts flow metrics: cycle time, deployment frequency, change failure rate, and time to restore. If it does, expand. If it does not, investigate why before expanding.
+Measure whether the introduction changes flow metrics: cycle time, deployment frequency, change failure rate, and time to restore. If it helps, expand. If it does not, find out why before expanding.
 
-This step is explicitly experimental. Each expansion of agent scope is a hypothesis: "giving agents autonomy over X will improve Y without degrading Z." Treat it as such. Measure. Learn. Adjust.
+Treat each expansion of agent scope as a hypothesis: "giving agents autonomy over X will improve Y without degrading Z." Measure, learn, and adjust.
 
-**At the team level:** This is where the team moves deliberately out of solo-mediated mode. The choice between shared-context, pair-with-agent, and early-orchestrated multi-agent depends on the work, the team's experience mix, and the organisational infrastructure now available. The bounded, low-risk contexts introduced in this step are also where team practices are first exercised under real conditions. A team that has agreed in principle to shared spec authorship now finds out whether it can actually do so under deadline pressure.
+**At the team level,** this is where the team deliberately leaves solo-mediated mode. The choice between shared-context and pair-with-agent depends on the work, the team's mix of experience, and the infrastructure now available. These bounded contexts are also where team practices first meet real conditions. A team that agreed in principle to shared spec authorship finds out whether it can sustain it under deadline pressure.
 
 ## Step 4: Accelerate
 
-As confidence in guardrails grows and the team develops fluency with agent collaboration, progressively expand agent autonomy. The progression follows the individual adoption stages: from manual approvals to skipped permissions, from single agent to multiple agents, and from IDE-based to terminal-based.
+As confidence in the guardrails grows and the team becomes fluent with agents, widen agent autonomy step by step. The progression follows the individual stages: from manual approvals to skipped permissions, from one agent to several, and from IDE to terminal.
 
-Simultaneously, begin adapting roles and practices to match the new pace. This is where the forces acting on roles described in Part 6 become practically relevant. The key principle throughout: use AI to get to good before using AI to go fast. Speed without discipline is just faster failure.
+At the same time, start adapting roles and practices to the new pace. The forces on roles described in [Role Positions](/playbooks/agentic-ai-for-teams/role-positions/) become practical here. The principle throughout is to use AI to get to good before using it to go fast.
 
-**At the team level:** acceleration is where orchestrated multi-agent mode becomes viable, provided the team has the practices and the organisation has the infrastructure. If either is missing, the team will either fall back to less demanding modes or fail visibly under the load. This is where the bounding relationship from Part 3 matters most: a team attempting to orchestrate multi-agent in an organisation that has not reached stage 3 will produce coordination failures that look like team dysfunction but are in fact infrastructure shortfalls.
+**At the team level,** acceleration is where orchestrated multi-agent work becomes viable, provided the team has the practices and the organisation has the infrastructure. If either is missing, the team will fall back to less demanding modes or fail visibly under load. This is where the bounding relationship from Maturity Models matters most. A team orchestrating multiple agents in an organisation below O3 will produce coordination failures that look like team dysfunction and are actually infrastructure shortfalls.
 
 ## The organisational rollout: try, scale, optimise
 
-The adoption sequence above (clarify, harden, ease, accelerate) describes the _engineering readiness_ pathway - the technical and practice investments that make Agentic AI safe and productive. But organisations also follow an _organisational rollout_ pathway that runs in parallel and is driven by different forces: procurement, cost, governance, and political will.
+The four steps above describe the engineering readiness pathway, the technical and practice investment that makes Agentic AI safe and productive. Organisations also follow a rollout pathway in parallel, driven by procurement, cost, governance, and political will.
 
-These are distinct dimensions. An organisation can be well advanced on the rollout pathway (everyone has agentic subscriptions) while stalled on the readiness pathway (nobody has test coverage). The interaction between them is where most adoption dysfunction lives.
+These pathways are independent. An organisation can be far along the rollout (everyone has an agentic subscription) and stalled on readiness (nobody has test coverage). Most adoption dysfunction lives in the gap between them.
 
 ### Try: one team, bounded scope
 
-The organisation selects a single team - ideally one with strong engineering foundations already - and provides agentic tooling. The purpose is learning, not productivity. The questions at this stage are organisational, not technical: What policies do we need? What does the procurement look like? What happens to our security posture? How do we account for the cost?
+The organisation picks one team, ideally one with strong engineering foundations, and gives it agentic tooling. The aim is learning. The questions are mostly organisational. What policies do we need? What does procurement involve? What happens to our security position? How do we account for the cost?
 
-This corresponds to the clarify and harden steps in the readiness sequence. The try phase should not end until the team has established the engineering guardrails (tests, CI/CD, observability) that make agent autonomy safe. Organisations that rush past try because one team's output looked impressive are skipping the readiness sequence and will pay for it during scale.
+Try corresponds to the clarify and harden steps. It should not end until the team has the tests, CI/CD, and observability that make agent autonomy safe. Organisations that rush past try because one team's output looked impressive skip the readiness sequence and pay for it at scale.
 
-**Exit criteria:** The team can articulate what worked, what didn't, and what the organisation needs to invest in before more teams adopt. The engineering guardrails are evidenced, not assumed. Cost per unit of work is understood, not projected.
+**Exit criteria.** The team can say what worked, what did not, and what the organisation must invest in before more teams adopt. The guardrails are evidenced. Cost per unit of work is measured. The measurement covers the team rather than individuals and runs long enough for novelty to wear off. Two to three months after adoption is a working estimate. A baseline taken before adoption makes the comparison possible.
 
 ### Scale: broad access, managed expansion
 
-The organisation provides agentic subscriptions broadly - every developer, every team. This is a procurement and infrastructure decision, not an engineering one. The cost dynamics become real: inference costs at scale are material, and services are currently increasing prices to cover inference provider expenditure. Cost is presently the primary adoption bottleneck for many organisations, and ignoring it during planning produces budget surprises that stall adoption politically even when it is working technically.
+The organisation gives every developer and team agentic subscriptions. This is a procurement and infrastructure decision. Cost becomes real at this point, because inference at scale is a material expense and prices can rise. In the engagements we have seen, cost is often what stalls adoption politically even when it works technically, so plan for it.
 
-The risk at this stage is that broad access outpaces readiness. Teams that did not go through the try phase receive the same tooling as teams that did, without the learning or the guardrails. The adoption sequence's step 2 (harden the guardrails) should be a gate for each team, not a one-time organisational exercise. Otherwise, scale creates a bimodal organisation: a few teams operating safely and productively, and many teams generating agent-authored code without the engineering controls to catch problems.
+The risk is that access outpaces readiness. Teams that skipped try get the same tools without the learning or the guardrails. Step 2 should be a gate for each team, repeated per team, instead of a one-off exercise for the organisation. Otherwise scale produces a split organisation: a few teams working safely and productively and many producing agent-authored code without the controls to catch problems.
 
-**Shadow IT risk.** The scale stage is where shadow IT risk becomes acute. If the organisation does not provide managed agentic access, developers will source their own - with data leak, training data, and governance consequences described in step 2's agentic safety guardrails. Managed provisioning is partly a security decision, not just a productivity one.
+**Shadow IT risk** peaks here. If the organisation does not provide managed access, developers will source their own, with the consequences described under agentic safety. Managed provisioning is partly a security decision.
 
-**Exit criteria:** Every team using agents has completed the guardrail requirements. Cost is tracked per team and per workstream. Shadow IT risk has been addressed through managed provisioning. Teams that are not ready have access to enablement, not just tooling.
+**Exit criteria.** Every team using agents has met the guardrail requirements. Cost is tracked per team and per workstream. Managed provisioning has addressed shadow IT. Teams that are not ready have access to enablement as well as tooling.
 
 ### Optimise: precision, cost control, safety
 
-Once broad adoption is established and guardrails are in place, the focus shifts to optimisation: reducing token costs, improving agent precision through better specifications and context management, hardening safety and governance, and building the organisation-specific tooling that makes agents effective for this particular codebase and domain. This tooling layer - agents.md files, composable skills frameworks (Jesse Vincent's Superpowers is the most widely adopted example), custom agents, and shared prompt libraries - encodes the team's engineering standards and domain knowledge into the agent's operating context. Without it, every agent session starts from zero.
+Once broad adoption and guardrails are in place, the focus turns to optimisation. That means lowering token costs, improving agent precision through better specifications and context, hardening safety and governance, and building the tooling that makes agents effective for this codebase and domain. That tooling layer includes agents.md files, composable skills frameworks (Jesse Vincent's Superpowers is a widely used example), custom agents, and shared prompt libraries. It encodes the team's engineering standards and domain knowledge into the agent's working context. Without it, every session starts from nothing.
 
-This is where the specification-driven development practices from Part 5 pay off most directly. Better specs mean fewer wasted tokens, fewer iterations, and more predictable agent output. Organisations that skipped specification investment during try and scale find optimisation inaccessible - they are optimising the wrong layer.
+This is where [specification-driven development](/playbooks/agentic-ai-for-teams/specification-driven-development/) pays off most. Better specs mean fewer wasted tokens, fewer iterations, and more predictable output. Organisations that skipped specification work during try and scale find they are optimising the wrong layer.
 
-This is also where agentic safety concerns become operationally pressing. During try, the blast radius of a safety failure is bounded by the single team. During scale, it is bounded by organisational governance controls. During optimise, the organisation is making deliberate decisions about how much autonomy to grant, to which agents, in which contexts - and those decisions require policy frameworks, not just engineering controls.
+Agentic safety also becomes pressing here. During try, a safety failure is contained within one team. During scale, organisational governance controls contain it. During optimise, the organisation is deciding deliberately how much autonomy to grant, to which agents, and where, and those decisions need policy as well as engineering controls.
 
-**The cost-quality relationship.** Token cost is not a metric to minimise blindly. Reducing context window size reduces cost but also reduces agent output quality. The optimisation question is finding the cost-quality frontier for your specific work: the point at which additional token expenditure stops producing meaningfully better output. This requires measurement, not intuition. Teams should track token cost alongside delivery metrics (DORA) to understand the relationship empirically.
+**Cost and quality.** Token spend has a failure on each side. Tokenmaxxing treats consumption as productivity and buys cost without value. Token frugality starves exploration and pushes people to personal accounts. The useful question is where extra spend stops producing meaningfully better output for your work, and answering it takes measurement. Track spend per change that reaches production alongside DORA metrics and toil, and see [Open Questions](/playbooks/agentic-ai-for-teams/open-questions/) for why neither consumption nor frugality is a target.
 
 ### How the two pathways interact
 
-|Rollout stage|Readiness requirement|Failure mode if readiness is missing|
-|---|---|---|
-|**Try**|Clarify + harden for one team|The try phase produces impressive demos but no reusable learning. The organisation scales based on enthusiasm rather than evidence.|
-|**Scale**|Harden for every team, not just the pilot|Bimodal adoption: some teams safe and productive, others generating unguarded agent-authored code. Incidents from unprepared teams erode organisational confidence in the approach.|
-|**Optimise**|Specification-driven practices, sensing framework, governance operationalisation|Optimisation addresses cost (fewer tokens) rather than value (better outcomes). Safety hardening is reactive (responding to incidents) rather than proactive (policy-driven).|
+| Rollout stage | Readiness requirement | Failure mode if readiness is missing |
+| --- | --- | --- |
+| **Try** | Clarify and harden for one team | Impressive demos and no reusable learning. The organisation scales on enthusiasm instead of evidence. |
+| **Scale** | Harden for every team, including those that skipped try | Split adoption. Some teams are safe and productive and others ship unguarded agent code. Incidents in unprepared teams erode confidence in the whole approach. |
+| **Optimise** | Specification-driven practice, measurement of outcomes, toil, and cost, and operational governance | Optimisation cuts tokens without improving outcomes. Safety hardening reacts to incidents instead of following policy. |
 
-The most common organisational failure is to treat the rollout as the adoption strategy and to assume readiness will follow. It does not. Readiness requires deliberate investment at every rollout stage. The adoption sequence (clarify, harden, ease, accelerate) describes that investment. The rollout sequence (try, scale, optimise) describes the organisational context within which that investment occurs.
+The most common organisational failure is treating the rollout as the adoption strategy and assuming readiness will follow. It does not follow on its own. Readiness takes deliberate investment at every rollout stage. Clarify, harden, ease, and accelerate describe that investment, and try, scale, and optimise describe the organisational context it happens in.
 
 ## When adoption has already gone wrong: the remediation sequence
 
-The adoption sequence above assumes an organisation that has not yet introduced Agentic AI at scale. Increasingly, engagements begin with organisations that already have. The firehose has been attached, the downstream chaos predicted by DORA has materialised, and leadership is looking for a way out that does not involve admitting the original adoption was premature.
+The sequence above assumes an organisation that has not yet introduced Agentic AI at scale. Some engagements start after it has. Agent output has flooded delivery, the downstream problems DORA's findings lead you to expect have appeared, and leadership wants a way out that does not require admitting the original adoption was premature.
 
-The remediation sequence inverts the adoption sequence and addresses four distinct stalls. It should be read as provisional, pending field validation across multiple engagements.
+The remediation sequence inverts the adoption sequence in four steps. Treat it as provisional until it has been tested across several engagements.
 
 ### Stabilise before you diagnose
 
-Teams in a post-adoption chaos state are usually reacting to incidents rather than delivering features. The first step is not to measure or reorganise. It is to reduce the rate of agent-generated change entering production until the existing backlog of quality problems can be worked down. This is a WIP-limit intervention at the agent level, not at the team level. It will be resisted on productivity grounds - "we need to ship faster, not slower" - but throughput through a constrained system is maximised by reducing arrival rate, not by increasing it. The organisation is already paying the cost of the constraint. The question is whether it pays that cost as a visible slowdown or as invisible quality debt.
+Teams in this state are usually firefighting instead of delivering. The first step is to reduce the rate of agent-generated change entering production until the backlog of quality problems is under control. Measuring and reorganising come later. This is a WIP limit applied to agents. People will resist on productivity grounds ("we need to ship faster"), but throughput through a constrained system rises when arrival rate falls. The organisation is already paying for the constraint. The choice is whether it pays as a visible slowdown or as hidden quality debt.
 
-### Diagnose what broke, not what is missing
+### Diagnose what broke
 
-The standard readiness diagnostic identifies what an organisation lacks before adoption. The remediation diagnostic identifies what broke during adoption. These are different questions with different outputs. The remediation diagnostic examines: which delivery metrics have degraded and when, which team practices have been displaced by agent workflows, what organisational learning has been lost because the agent rather than a human performed the work, and where the organisation has accumulated specification debt (agent-authored code without corresponding human-authored specifications).
+The standard [Readiness Diagnostic](/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/) asks what an organisation lacks before adoption. The remediation diagnostic asks what broke during it. It examines four things: which delivery metrics degraded and when, which team practices agent workflows displaced, what organisational learning was lost because an agent did the work, and where specification debt has built up in agent-authored code with no human-authored specification behind it.
 
-### Restore the feedback loops before restoring the tooling
+### Restore the feedback loops before the tooling
 
-In a post-adoption mess, the strongest move is usually to reduce agent autonomy, not to add more guardrails around it. Move from autonomous operation back to supervised assistance temporarily. This is stage 3 → stage 2 in the organisational maturity model, and it is not a failure. It is the engineering equivalent of rolling back a bad deployment: revert first, diagnose second, redeploy third. Once the feedback loops that AI acceleration severed have been restored - humans seeing agent output, incidents producing learning, specifications accumulating - selective re-acceleration becomes possible.
+After a failed adoption, the most effective step is usually to reduce agent autonomy, instead of adding guardrails around it. Return from autonomous operation to supervised assistance for a while. In the maturity model this is a return from O3 to O2, and it is the engineering equivalent of rolling back a bad deployment: revert first, diagnose second, redeploy third. Once the feedback loops acceleration cut are working again, with humans seeing agent output, incidents producing learning, and specifications accumulating, selective re-acceleration becomes possible.
 
-At the team level, the parallel move is usually from orchestrated multi-agent or pair-with-agent back to shared-context or even solo-mediated mode for a period. This is not a regression. It is how a team re-establishes the shared understanding that has been eroded by acceleration. Teams that try to restore feedback loops without also stepping back to a simpler mode typically cannot, because the volume of agent-authored work continues to overwhelm the repair effort.
+At the team level, the parallel step is usually from orchestrated multi-agent back to shared-context, or even solo-mediated, for a period. Pair-with-agent with a senior observing is the exception, because it is already supervised and helps rebuild understanding. This lets the team rebuild the shared understanding that acceleration wore away. We expect teams that try to restore feedback loops without stepping back to a simpler mode to struggle, because the volume of agent work keeps overwhelming the repair.
 
 ### Re-adopt selectively, on evidence
 
-The final step is the reintroduction of agent autonomy, but now on the evidence-gated basis prescribed by the standard sequence. The difference is psychological and political: the organisation has lived through the failure mode, and the case for evidence-gating no longer requires abstract persuasion. This is the one advantage of engaging after a failed adoption, rather than before.
+Finally, reintroduce agent autonomy on the evidence-gated basis the standard sequence prescribes. The organisation has now lived through the failure, so the case for gating on evidence no longer needs abstract persuasion. That is the one advantage of engaging after a failed adoption.
 
-The remediation sequence is not a retreat from Agentic AI. It is a route back to the readiness state from which productive adoption becomes possible. Organisations that attempt to fix a failed adoption by adding more sophisticated tooling typically compound the problem. Organisations that temporarily reduce agent autonomy, restore their feedback loops, and re-adopt on evidence recover both capability and confidence.
+Remediation is a route back to the readiness from which productive adoption becomes possible. Organisations that try to fix a failed adoption with more sophisticated tooling risk making things worse. Those that reduce autonomy for a while, restore their feedback loops, and re-adopt on evidence can recover both capability and confidence.
 
-The operational expansion of this sequence - with decision trees, named interventions, time-boxes, entry and exit criteria, and specific resistance patterns - is available as the [Recovery Playbook](/playbooks/agentic-ai-for-teams/artefacts/recovery-playbook/).
+The [Recovery Playbook](/playbooks/agentic-ai-for-teams/artefacts/recovery-playbook/) expands this sequence into named interventions, time-boxes, and entry and exit criteria, along with common resistance patterns.
+
+## What this asks of you
+
+**CTOs and engineering leaders.** Make step 2 a gate that every team passes, and plan for inference cost before you scale access. Build the business case on toil, measured before and after, and refuse token leaderboards and token quotas alike. If rollout is ahead of readiness in your organisation, the remediation sequence and the [Recovery Playbook](/playbooks/agentic-ai-for-teams/artefacts/recovery-playbook/) are the route back.
+
+**Engineering teams.** Map your own value stream as step 1 describes, and agree your team practices while the organisation hardens its guardrails. You do not need to wait for permission to improve how you specify, review, and learn.
+
+**Coaches.** Run the [Readiness Diagnostic](/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/), which carries step 1 across a whole organisation. Facilitate the value stream mapping and keep the two pathways in view. The most common failure you will see is rollout running ahead of readiness. Name it early, with evidence from the mapping.

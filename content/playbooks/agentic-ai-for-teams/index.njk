@@ -1,29 +1,52 @@
 ---
 layout: layouts/playbook-page.njk
-description: "For delivery leaders adopting Agentic AI. Treats adoption as a question of delivery capability before tooling."
+description: "A framework for adopting Agentic AI in software delivery organisations without abandoning sustainable engineering practice."
 title: Agentic AI for Teams
 tags: []
 permalink: /playbooks/agentic-ai-for-teams/
 playbook: agentic-ai-for-teams
 ---
-<p>This framework is for delivery leaders and engineering organisations navigating the adoption of Agentic AI. It treats adoption as an organisational-capability question rather than a tooling question, grounded in XP practices, continuous delivery, spec-driven development, Team Topologies, and organisational behaviour theory.</p>
+<p>This framework helps engineering organisations adopt Agentic AI without losing the delivery discipline that makes it safe. It treats adoption as a question of organisational capability more than tooling. It draws on XP, continuous delivery, specification-driven development, Team Topologies, and organisational behaviour theory.</p>
 
 {% marpDeck "content/playbooks/agentic-ai-for-teams/overview.marp.md", "/playbooks/agentic-ai-for-teams/overview/" %}
 
-<p>The framework is structured in nine parts:</p>
+<h2>Who this is for</h2>
+<p>Three groups do the work of adoption, and each needs something different from this framework.</p>
+<p><strong>CTOs and engineering leaders</strong> set direction, fund infrastructure, and set the guardrails teams work within. You need to know where your organisation really stands, what to invest in first, and how to report the risk to a board.</p>
+<p><strong>Engineering teams</strong> decide how agents are used in their own work. You need to know which mode you are working in, which practices you are missing, and what to change in how you write specifications, review work, and learn from it.</p>
+<p><strong>Coaches</strong> help leaders and teams build the capability. That includes delivery and agile coaches, enabling teams, quality coaches, and outside consultants. You need diagnostic questions, a sequence to work through, and ways to tell when a team's problem actually belongs to the organisation.</p>
+<p>The framework rests on one division of labour. Leaders set guardrails and provide infrastructure. Teams decide how to work within them. Coaches build the capability that lets both happen. Every part says who it is mainly for, and Parts 1 to 9 close with what they ask of each group.</p>
 
+<h2>Where to start</h2>
+<p><strong>If you are a CTO or engineering leader,</strong> read <a href="/playbooks/agentic-ai-for-teams/core-thesis/">The Core Thesis</a>, commission the <a href="/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/">Readiness Diagnostic</a>, and read <a href="/playbooks/agentic-ai-for-teams/maturity-models/">Maturity Models</a>, <a href="/playbooks/agentic-ai-for-teams/adoption-sequence/">The Adoption Sequence</a>, and <a href="/playbooks/agentic-ai-for-teams/management-question/">The Management Question</a>, then <a href="/playbooks/agentic-ai-for-teams/artefacts/underwriting-pack/">the Underwriting Pack</a>. If adoption is already going wrong, go straight to <a href="/playbooks/agentic-ai-for-teams/artefacts/recovery-playbook/">the Recovery Playbook</a>.</p>
+<p><strong>If you are on an engineering team,</strong> read <a href="/playbooks/agentic-ai-for-teams/core-thesis/">The Core Thesis</a>, then <a href="/playbooks/agentic-ai-for-teams/specification-driven-development/">Specification-Driven Development</a> and <a href="/playbooks/agentic-ai-for-teams/role-positions/">Role Positions</a>, and the team sections of <a href="/playbooks/agentic-ai-for-teams/maturity-models/">Maturity Models</a>. <a href="/playbooks/agentic-ai-for-teams/artefacts/team-starter/">The Team Starter</a> gives you three sessions to run together.</p>
+<p><strong>If you are a coach,</strong> the <a href="/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/">Readiness Diagnostic</a> is your main instrument. Start with <a href="/playbooks/agentic-ai-for-teams/maturity-models/">Maturity Models</a>, <a href="/playbooks/agentic-ai-for-teams/adoption-sequence/">The Adoption Sequence</a>, and <a href="/playbooks/agentic-ai-for-teams/role-positions/">Role Positions</a>, then read the rest. <a href="/playbooks/agentic-ai-for-teams/artefacts/team-starter/">The Team Starter</a> and <a href="/playbooks/agentic-ai-for-teams/artefacts/recovery-playbook/">the Recovery Playbook</a> are the instruments you are most likely to run.</p>
+
+<h2>The ten parts</h2>
 <ol>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/core-thesis/">The Core Thesis</a></strong> - why AI is an accelerant, not a transformation tool.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/scoping-the-problem/">Scoping the Problem</a></strong> - the three types of Agentic AI and the tooling-adoption misconception.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/maturity-models/">Maturity Models</a></strong> - individual stages, team modes and practices, and organisational readiness, with Theory of Constraints as the mechanism behind the critical stall and an explicit bounding relationship between team capability and organisational infrastructure.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/adoption-sequence/">The Adoption Sequence</a></strong> - clarify, harden, ease, accelerate, plus a remediation sequence for post-chaos recovery.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/role-positions/">Role Positions</a></strong> - product, testing, design, learning, with <a href="/playbooks/agentic-ai-for-teams/specification-driven-development/">spec-driven development</a> as the unifying frame.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/management-question/">The Management Question</a></strong> - Theory X/Y as a forcing function. Governance requires engineering foundations.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/adoption-principles/">Six Principles for Adoption</a></strong> - constraint, interfaces, flow, sensing, decisions, experiments.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/open-questions/">Open Questions</a></strong> - team topology, tacit knowledge, measurement, and board-level risk communication.</li>
-  <li><strong><a href="/playbooks/agentic-ai-for-teams/acknowledgements/">Acknowledgements and References</a></strong>.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/core-thesis/">The Core Thesis</a>.</strong> Why AI accelerates the system it joins, and what evidence would count against that.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/scoping-the-problem/">Scoping the Problem</a>.</strong> Three types of Agentic AI, and why adoption is rarely just a tooling question.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/maturity-models/">Maturity Models</a>.</strong> Individual stages, team modes and practices, and organisational readiness. Theory of Constraints explains the critical stall, and organisational infrastructure bounds what teams can do.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/adoption-sequence/">The Adoption Sequence</a>.</strong> Clarify, harden, ease, and accelerate, plus a remediation sequence for recovering from a failed adoption.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/specification-driven-development/">Specification-Driven Development</a>.</strong> The specification hierarchy, the spec-gap principle, spec evolution, and how to verify the verifier.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/role-positions/">Role Positions</a>.</strong> The forces acting on product, senior and junior engineering, quality, and design, set out as diagnostics.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/management-question/">The Management Question</a>.</strong> Theory X and Theory Y as a forcing function, and why governance needs engineering foundations.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/adoption-principles/">Six Principles for Adoption</a>.</strong> Constraint, interfaces, flow, sensing, decisions, and experiments.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/open-questions/">Open Questions</a>.</strong> Team topology, tacit knowledge, verification independence, measurement including tokens and toil, board-level risk, platform ownership, legacy code, workforce, and field validation.</li>
+  <li><strong><a href="/playbooks/agentic-ai-for-teams/acknowledgements/">Acknowledgements and References</a>.</strong> Sources, and how the framework weighs them.</li>
 </ol>
 
-<p>Elements of the framework are hypotheses rather than proven positions. They are marked as such throughout.</p>
+<h2>Status</h2>
+<p>The framework assumes an organisation large enough to have separate engineering leadership, several teams, and named owners for security and platform. Smaller organisations can still use it, with one person often holding several roles.</p>
+<p>Parts of the framework are hypotheses and are marked as such. None of the artefacts has yet been tested across several independent engagements. The <a href="/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/">Readiness Diagnostic</a> is the starting point for most engagements. It is a draft too.</p>
 
-<p>The <strong><a href="/playbooks/agentic-ai-for-teams/artefacts/">Artefacts</a></strong> section contains the operational tools that put the framework into action: the Underwriting Pack for board-facing risk communication, the Recovery Playbook for engagements that begin after adoption has already gone wrong, and further artefacts as they develop.</p>
+<h2>How claims are labelled</h2>
+<p>Every page shows its status and the date it last changed. Every page is a draft until it has been tested across several independent engagements. Inside a page, claims carry one of four labels.</p>
+<ul>
+  <li><strong>Position.</strong> The framework argues for it and holds it, and it has not been tested in the field.</li>
+  <li><strong>Hypothesis.</strong> Held provisionally, with a statement of what would test it.</li>
+  <li><strong>Working estimate.</strong> A number or duration drawn from experience, not measurement.</li>
+  <li><strong>Open.</strong> No position yet. <a href="/playbooks/agentic-ai-for-teams/open-questions/">Open Questions</a> holds these.</li>
+</ul>
+<p>If you quote the framework, quote the label and the date with the claim. A claim stripped of its label reads as more certain than it is, and repetition alone never upgrades a label. A label changes only when evidence changes it, and the <a href="/playbooks/agentic-ai-for-teams/changelog/">Changelog</a> records when it does.</p>
+<p>The <a href="/playbooks/agentic-ai-for-teams/artefacts/">Artefacts</a> section holds the operational tools. The <a href="/playbooks/agentic-ai-for-teams/changelog/">Changelog</a> records substantive changes, dated.</p>
