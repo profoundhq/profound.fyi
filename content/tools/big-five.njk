@@ -1,0 +1,67 @@
+---
+layout: layouts/page.njk
+title: "Big Five personality test"
+description: "Fifty statements on the five broad traits of personality, from the public domain IPIP. For self-reflection, self-awareness, and personal development."
+permalink: /tools/big-five/
+order: 40
+---
+
+<section class="cs-intro">
+  <p>Fifty short statements about how you tend to think, feel, and behave, scored on the five broad traits that personality research keeps finding: extraversion, agreeableness, conscientiousness, emotional stability, and intellect and imagination. It takes about ten minutes.</p>
+  <p>For self-reflection, self-awareness, and personal development. Not for hiring or assessing people.</p>
+  <p>Describe yourself as you generally are now, not as you wish to be, and as you honestly see yourself compared with other people of your age. Your answers stay in your browser. Nothing is sent anywhere.</p>
+</section>
+
+<p class="cs-restore-prompt" hidden><a href="#" data-bf-restore>Restore your last answers</a></p>
+
+<form id="bf-form" class="cs-form" novalidate>
+  <h2>How accurately does each statement describe you?</h2>
+  <ol class="cs-items">
+    {% for q in bigFive.questions %}
+    <li class="lc-item">
+      <fieldset>
+        <legend class="lc-statement"><span class="lc-number">{{ q.id }}.</span> {{ q.text }}</legend>
+        <div class="lc-scale-row">
+          <span class="lc-scale-end" aria-hidden="true">Inaccurate</span>
+          <div class="cs-scale">
+            {% for label in bigFive.scale %}
+            <label class="cs-scale-option">
+              <input type="radio" name="q{{ q.id }}" value="{{ loop.index }}">
+              <span class="visually-hidden">{{ label }}</span>
+              <span class="cs-scale-dot" aria-hidden="true"></span>
+            </label>
+            {% endfor %}
+          </div>
+          <span class="lc-scale-end" aria-hidden="true">Accurate</span>
+        </div>
+      </fieldset>
+    </li>
+    {% endfor %}
+  </ol>
+
+  <div class="cs-form-footer">
+    <p class="cs-counter" aria-live="polite"><span data-bf-counter>0</span> of {{ bigFive.total }} answered</p>
+    <button type="submit" class="cs-submit" data-bf-submit disabled aria-describedby="bf-submit-help">See your profile</button>
+    <p id="bf-submit-help" class="cs-submit-help">Answer all {{ bigFive.total }} statements to see your profile.</p>
+  </div>
+</form>
+
+<section id="bf-results" class="cs-results" aria-live="polite" hidden>
+  <h2>Your Big Five profile</h2>
+  <p>Each score is an average from 1 to 5. Neither end of any trait is better than the other: each brings its own strengths and its own things to watch for. Scores are read against the scale, not compared with other people, so treat them as a starting point for reflection rather than a measurement.</p>
+  <div class="bf-traits" data-bf-traits></div>
+
+  <h3>Using your profile</h3>
+  <p>Personality describes tendencies, not limits. Most people act against type when a situation calls for it, and traits shift a little over a lifetime. The most useful thing to do with a profile is to talk about it: with a coach, a mentor, or colleagues you trust, about how you work best and how you work with people who are different from you.</p>
+  <p>If you choose to share your profile, share it as an invitation to talk, not a label. Nobody should be asked to share theirs.</p>
+  <p>Emotional stability describes everyday ups and downs. It is not a measure of mental health. If you are struggling, talk to someone you trust or your GP.</p>
+  <p>Your answers are saved in this page's address, so you can bookmark it and compare next time. Anyone you send the link to will see your answers.</p>
+
+  <p class="cs-actions"><a href="#" data-bf-reset>Start over</a></p>
+</section>
+
+<footer class="cs-credit">
+  <p>The statements are the 50-item IPIP Big-Five Factor Markers from the <a href="https://ipip.ori.org/">International Personality Item Pool</a>, developed by Lewis R. Goldberg, which is in the public domain. They are reworded to start with "I" and use British spelling. The descriptions and questions are written for this site. Goldberg, L. R. (1992), The development of markers for the Big-Five factor structure, <cite>Psychological Assessment</cite>, 4, 26–42.</p>
+</footer>
+
+<script type="module" src="/js/big-five/app.js"></script>
