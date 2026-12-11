@@ -2,226 +2,243 @@
 title: "Recovery Playbook"
 order: 120
 section: artefacts
-updated: 2026-04-21
+updated: 2026-10-04
 tags:
   - agentic-ai-for-teams
 ---
 
 
+**Mainly for:** Coaches and engineering leaders running a recovery. Engineering teams will recognise their part in step 3.
+
 ## When to use this
 
-This playbook is for one specific situation: the organisation has already introduced Agentic AI at scale, downstream chaos has materialised, and the engagement is about getting out of the hole rather than avoiding it in the first place.
+This playbook covers one situation. The organisation has already introduced Agentic AI at scale, downstream problems have appeared, and the engagement is about getting out of the hole.
 
-Use this playbook when the following are all true:
+Use it when all of the following are true.
 
-- Agent-authored code is in production across multiple services.
-- At least one of: DORA metrics have visibly degraded since adoption, incidents attributable to agent-authored changes have occurred, or engineering leadership has lost confidence in the current adoption trajectory.
-- The organisation is not yet asking to stop using AI entirely - it wants to recover, not retreat.
-- The engagement has leadership support to reduce agent autonomy temporarily. Without this support, the playbook cannot be executed.
+- Agent-authored code is in production across several services.
+- At least one of these has happened: DORA metrics have visibly degraded since adoption, incidents have been traced to agent-authored changes, or engineering leadership has lost confidence in the adoption's direction.
+- The organisation wants to recover. It is not asking to stop using AI altogether.
+- Leadership supports reducing agent autonomy for a while. Without that support the playbook cannot run.
 
-Do *not* use this playbook when:
+Do not use it in these cases.
 
-- Adoption is going well but slower than expected. That is tuning, not recovery.
-- The organisation wants to abandon AI adoption. Recovery is a route back to productive adoption, not a way of managing retreat.
-- The engineering leader wants the playbook executed but the CTO or equivalent does not support reducing agent autonomy. The political precondition for recovery is not yet met, so the engagement is about establishing that support first.
+- Adoption is going well, just more slowly than hoped. That calls for tuning.
+- The organisation wants to abandon AI adoption. This playbook leads back to productive adoption and is no help in managing a retreat.
+- The engineering leader wants the playbook run and the CTO or equivalent does not support reducing agent autonomy. The political precondition is missing, and the engagement first has to build that support.
 
-If the situation doesn't match, use the [standard adoption sequence](/playbooks/agentic-ai-for-teams/adoption-sequence/) instead.
+If none of this matches, use the standard [adoption sequence](/playbooks/agentic-ai-for-teams/adoption-sequence/).
+
+## If you are an internal coach
+
+This playbook assumes an outside consultant who can make leadership support a condition of starting. An internal coach, or an enabling team, rarely has that standing. The precondition still holds, because recovery cannot work without agreement to reduce agent autonomy, but you will usually have to earn it.
+
+- **Bring evidence first.** Run axis 1 of the step 2 diagnostic informally: DORA metrics before adoption compared with now. A clear before-and-after is the strongest case you can put to a CTO.
+- **Find a sponsor.** You need someone with the authority to pause agent expansion. Without one, the playbook cannot start, and pushing ahead will cost you credibility you need later.
+- **Start smaller if you must.** If leadership will not stabilise the whole organisation, propose it for one area with a clear end date and measures. Results there can make the case for the rest.
+
+This adaptation is a hypothesis. It has not been tested.
 
 ## Total time-box
 
-**Eight to twelve weeks end-to-end** for a single engineering organisation of up to 200 engineers. Larger organisations should expect twelve to twenty weeks. Engagements that try to complete recovery in less than eight weeks typically either skip the stabilisation step (producing a fragile result that regresses within a quarter) or underinvest in the diagnostic (producing a plan that addresses symptoms rather than causes).
+Our working estimate is **eight to twelve weeks** for steps 1 to 3 and the first re-adoption in an engineering organisation of up to about 200 engineers, and twelve to twenty weeks for larger ones. Re-adoption across the remaining teams then continues for several quarters, and recovery is complete only when step 4's exit criteria are met. These figures come from adjacent delivery improvement practice. Nobody has yet observed them across recovery engagements. Attempts to finish in under eight weeks are likely to skip stabilisation, which risks a fragile result that regresses within a quarter, or to skimp on diagnosis, which risks a plan that treats symptoms.
 
-The time-box is deliberately longer than the urgency usually feels. Recovery under pressure is the pattern that created the situation in the first place.
+The time-box will feel longer than the urgency suggests. Recovering under pressure repeats the pattern that caused the problem.
 
 
 ## Step 1: Stabilise
 
-**Entry criteria.** Agent-authored code is in production across multiple services. At least one of: DORA degradation, incident attribution to agent work, or explicit leadership concern about trajectory.
+**Entry criteria.** Agent-authored code is in production across several services, and at least one of these applies: DORA degradation, incidents traced to agent work, or explicit leadership concern.
 
-**Expected duration.** One to two weeks.
+**Estimated duration.** One to two weeks.
 
-**Objective.** Reduce the arrival rate of agent-generated change into production until the existing quality backlog can be worked down. This is a WIP-limit intervention, not a measurement or reorganisation step.
+**Objective.** Reduce the rate at which agent-generated change reaches production until the existing quality backlog can be worked down. This is a work-in-progress limit. Measuring and reorganising come later.
 
-**Named interventions.**
+**Interventions**
 
-*Reduce agent autonomy across all teams.* Move from current stage (typically 3 or 4) back to stage 2 (supervised AI, approval on every action). This is non-negotiable for the duration of stabilisation. It will be resisted - "we need to ship faster, not slower" - and the resistance needs to be met with the Theory of Constraints argument: throughput through a constrained system is maximised by reducing arrival rate, not by increasing it. The organisation is already paying the cost of the constraint. The question is whether it pays that cost as visible slowdown or as invisible quality debt.
+*Reduce agent autonomy across all teams.* Return from the current organisational stage, often O3 or O4, to O2, where every agent action needs approval. Hold this for the whole of stabilisation. People will resist ("we need to ship faster"). Answer with Theory of Constraints: throughput through a constrained system rises when arrival rate falls. The organisation is already paying for the constraint, and the choice is whether it pays as a visible slowdown or as hidden quality debt.
 
-*Freeze expansion of agent use.* No new teams, no new repositories, no new tiers of autonomy during stabilisation. Any exceptions go to the head of engineering with written justification.
+*Freeze expansion of agent use.* No new teams, repositories, or autonomy tiers during stabilisation. Exceptions go to the head of engineering with written justification.
 
-*Publish the stabilisation timeline.* Engineering leadership announces the stabilisation step, its expected duration, and what will trigger exit. Silent reductions in agent autonomy damage trust and invite workaround behaviour. Visible stabilisation with a named end date is tolerable.
+*Publish the stabilisation timeline.* Engineering leadership announces the step, how long it should last, and what will end it. Quietly reducing autonomy damages trust and invites workarounds. People tolerate a visible pause with a named end date.
 
-*Stand up an incident-reduction cell.* A small cross-team group (typically 3-5 people) with explicit authority to prioritise fixing agent-attributable issues in production ahead of new feature work. This cell remains in place for the stabilisation step only. Its purpose is to clear the immediate backlog, not to become a permanent structure.
+*Set up an incident-reduction cell.* A small cross-team group, usually three to five people, with authority to put fixes for agent-attributable production issues ahead of feature work. The cell exists only for this step. Its job is to clear the immediate backlog, and it should not become a permanent structure.
 
-**Common resistance patterns and responses.**
+**Common resistance and responses**
 
-*"This will kill our velocity."* Velocity is already damaged. It is presenting as incidents rather than as visible throughput. Making the damage visible is the point.
+*"This will kill our velocity."* Velocity is already damaged and shows up as incidents instead of throughput. Making that visible is the point.
 
-*"We've invested in these tools and this reverses it."* The investment is not in the tools. It is in the capability. Stabilisation preserves the capability by protecting the capability's operating conditions.
+*"We've invested in these tools and this reverses it."* The investment was in capability. Stabilisation protects the conditions that capability needs.
 
-*"Our competitors are racing ahead."* The industry data is unambiguous that AI accelerates dysfunction where foundations are weak. Competitors racing ahead without stabilisation are accumulating the same debt you are trying to pay down. The race is not the one that it appears to be.
+*"Our competitors are racing ahead."* The best broad evidence available, DORA's 2025 report, describes AI as amplifying existing dysfunction as well as strength. It falls short of proof, and it is still a better guide than competitors' announcements. Competitors racing ahead on weak foundations are building up the debt you are paying down.
 
-**Evidence of completion.** Exit to step 2 requires:
+**Evidence of completion.** Go to step 2 when all of these hold.
 
-- All teams are operating at stage 2 (supervised AI) or below for at least one full sprint cycle.
-- The incident-reduction cell reports the agent-attributable incident backlog is being worked down at a measurable rate (typically defined as the backlog reducing week-on-week for two consecutive weeks).
-- No new agent-related incidents have entered the backlog faster than existing ones are being resolved for at least one week.
+- Every team has worked with agent autonomy at O2 or below for at least one full sprint.
+- The incident-reduction cell reports the agent-attributable backlog shrinking week on week for two consecutive weeks.
+- For at least one week, agent-related incidents have been resolved faster than new ones arrived.
 
-**What failure looks like.** If stabilisation is still not meeting these criteria after three weeks, the organisation is in a deeper hole than the playbook assumes. Escalate: the engagement may need to expand scope to include specific service-level remediation before recovery can proceed.
+**What failure looks like.** If these criteria are still unmet after three weeks, the hole is deeper than the playbook assumes. Escalate. The engagement may need service-level remediation before recovery can continue.
 
-**Handoff to step 2.** Step 2 begins when the above criteria are met and the incident-reduction cell's backlog is under control - not necessarily empty, but trending down and no longer growing.
+**Handoff to step 2.** Step 2 starts when the criteria are met and the backlog is under control, trending down and no longer growing even if not empty.
 
 
 ## Step 2: Diagnose
 
-**Entry criteria.** Stabilisation complete. Agent-attributable incident backlog under control. Leadership engaged in what comes next.
+**Entry criteria.** Stabilisation is complete, the agent-attributable backlog is under control, and leadership is engaged in what comes next.
 
-**Expected duration.** Two to three weeks.
+**Estimated duration.** Two to three weeks.
 
-**Objective.** Identify what specifically broke during adoption. This is different from the standard readiness diagnostic, which identifies what an organisation lacks before adoption. The remediation diagnostic asks: what was present before AI that is now damaged?
+**Objective.** Find out what specifically broke during adoption. The standard [Readiness Diagnostic](/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/) asks what an organisation lacks before adoption. This one asks what existed before AI and is now damaged.
 
-**Named interventions.**
+**Interventions**
 
-*Run a four-axis diagnostic.* For each axis, collect specific evidence, not impressions.
+*Run a four-axis diagnostic.* Collect specific evidence on each axis. Impressions are not enough.
 
-**Axis 1: Which delivery metrics degraded and when.** DORA metrics before adoption vs current. Specifically: the profile of the degradation curve matters. Metrics that dropped gradually suggest capability erosion. Metrics that dropped sharply suggest a specific triggering change (a new tool, a policy change, a team restructure).
+**Axis 1: Which delivery metrics degraded, and when.** Compare DORA metrics before adoption with today. The pattern of decline matters. A gradual decline suggests eroding capability. A sharp one suggests a specific trigger, such as a new tool, a policy change, or a restructure.
 
-**Axis 2: Which team practices were displaced.** Interview team leads and senior engineers. What did teams used to do that they no longer do? Typical displacements: code review became perfunctory because volume exceeded capacity, retrospectives stopped covering agent-authored work, specifications were abandoned in favour of prompts, and pair programming was dropped because "the agent is the pair."
+**Axis 2: Which team practices were displaced.** Interview team leads and senior engineers. What did teams used to do that they no longer do? Common answers: code review became perfunctory when volume exceeded capacity, retrospectives stopped covering agent-authored work, prompts replaced specifications, and pairing stopped because "the agent is the pair."
 
-**Axis 3: What organisational learning has been lost.** This is the hardest axis to measure directly. Proxies: has the number of architectural decision records dropped? Are post-incident reviews producing durable artefacts? Can the team explain why current designs are the way they are, or only how to modify them? Loss of organisational learning is the underlying damage that continues to produce symptoms long after acute incidents are resolved.
+**Axis 3: What organisational learning was lost.** This is the hardest axis to measure directly. Proxies include whether the number of architectural decision records has fallen, whether post-incident reviews still produce durable artefacts, and whether the team can explain why its designs are as they are or only how to change them. Lost learning keeps producing symptoms long after the acute incidents are resolved.
 
-**Axis 4: Where specification debt has accumulated.** For each service or major code area, can the team produce the specifications (OpenAPI, BDD scenarios, architectural contracts) that should govern agent work on that area? The gap between where specs should exist and where they do exist is specification debt. Services with high specification debt are the ones where future agent work will continue to produce problems regardless of other recovery work.
+**Axis 4: Where specification debt has built up.** For each service or major code area, can the team produce the specifications (OpenAPI, BDD scenarios, and architectural contracts) that should govern agent work there? The gap between where specs should exist and where they do is specification debt. Services with heavy debt will keep causing problems under agent work whatever else recovery fixes.
 
-*Produce a diagnostic report.* Four axes, concrete evidence per axis, three to five prioritised findings with named owners. The report is the handoff artefact to step 3.
+*Review controls.* Use lenses 3 and 4 of the [Readiness Diagnostic](/playbooks/agentic-ai-for-teams/artefacts/readiness-diagnostic/) to record which engineering controls and agentic safety decisions are in place. The four axes find damage, and this review finds gaps. Both feed the board report.
 
-*Present the diagnostic to leadership.* Not a summary. The full diagnostic. Leadership sometimes wants the comfortable version. The playbook does not permit this. Present evidence directly.
+*Produce the first Underwriting Pack.* Build an [Underwriting Pack](/playbooks/agentic-ai-for-teams/artefacts/underwriting-pack/) from the step 1 and step 2 evidence. During a recovery, this takes the place of the Readiness Diagnostic as the pack's source.
 
-**Common resistance patterns and responses.**
+*Write a diagnostic report.* Cover all four axes with concrete evidence, and end with three to five prioritised findings, each with a named owner. The report hands over to step 3.
 
-*"We don't have time for a three-week diagnostic."* The alternative is recovery work that addresses symptoms rather than causes, and the need to repeat recovery within two quarters. The three-week investment is the cheap path.
+*Present the full diagnostic to leadership.* Leadership sometimes asks for the comfortable version. Present the evidence as it is.
 
-*"We already know what's wrong."* Often true at a high level, but rarely true at the specificity needed to design interventions. Collect evidence anyway. The specifics are where the interventions live.
+**Common resistance and responses**
 
-*"Can we skip axis 3? It's soft."* Axis 3 is the hardest and the most important. Organisations that skip it tend to recover DORA metrics without recovering capability, and relapse.
+*"We don't have time for a three-week diagnostic."* Without it, recovery treats symptoms and you risk repeating it. Three weeks is likely to be the cheaper option.
 
-**Evidence of completion.** Exit to step 3 requires:
+*"We already know what's wrong."* Often true in outline and rarely true in the detail needed to design interventions. Collect the evidence anyway, because the interventions come from the detail.
 
-- Diagnostic report covering all four axes, with named prioritised findings.
-- Leadership has reviewed and accepted the findings (or formally disputed them, which is itself a useful input).
-- Owners named for each priority finding.
+*"Can we skip axis 3? It's soft."* Axis 3 is the hardest and the most important. Our expectation is that organisations that skip it recover their DORA metrics without recovering capability, and then relapse.
 
-**What failure looks like.** A diagnostic that produces generic findings ("communication could be better", "we need more testing") has failed. Specific findings are actionable. Generic findings are not. If the diagnostic is producing genericity, the interview protocol needs sharpening - typically the interviewers are not pushing past first answers.
+**Evidence of completion.** Go to step 3 when all of these hold.
 
-**Handoff to step 3.** Step 3 begins when leadership has accepted the diagnostic and named owners for priority findings.
+- The diagnostic report covers all four axes and the controls review, and names prioritised findings.
+- The first Underwriting Pack is ready for the board.
+- Leadership has reviewed the findings and accepted them, or formally disputed them, which is also useful.
+- Each priority finding has a named owner.
+
+**What failure looks like.** Generic findings ("communication could be better", "we need more testing") mean the diagnostic has failed. Findings have to be specific to be actionable. If the diagnostic keeps producing generic findings, sharpen the interview protocol. Usually the interviewers are accepting first answers.
+
+**Handoff to step 3.** Step 3 starts when leadership has accepted the diagnostic and owners are named.
 
 
 ## Step 3: Restore
 
-**Entry criteria.** Diagnostic complete and accepted. Named priority findings with owners.
+**Entry criteria.** The diagnostic is complete and accepted, and priority findings have owners.
 
-**Expected duration.** Three to five weeks.
+**Estimated duration.** Three to five weeks.
 
-**Objective.** Restore the feedback loops and team practices that AI acceleration eroded. This is team-level capability work primarily, with organisational infrastructure work in support.
+**Objective.** Restore the feedback loops and team practices that acceleration wore away. This is mainly team capability work, supported by organisational infrastructure work.
 
-**Named interventions.** The specific interventions depend on the diagnostic findings. The following are the most common and the order in which they are typically addressed.
+**Interventions.** These depend on the diagnostic. The most common are listed in the order they are usually tackled.
 
-*Restore spec authorship as a team practice.* For each service with specification debt, the team owning that service spends time reconstructing the specifications from the existing code and recent behavioural decisions. This is often painful: the team discovers that they do not fully understand their own service. That discovery is the point. Until the team can articulate the spec, they cannot supervise agent work against it.
+*Restore spec authorship as a team practice.* Each team with specification debt rebuilds the specifications for its services from the existing code and recent behavioural decisions. This is often painful, because the team discovers it does not fully understand its own service. That discovery is the point. Until a team can state the spec, it cannot supervise agent work against it.
 
-*Restore retrospectives covering agent-authored work.* Teams explicitly add "agent-authored work" as a standing retrospective agenda item. What worked, what misled, what needs to change in the shared context or the spec. This is the mechanism by which individual agent interactions become team learning. Without it, the team keeps hitting the same classes of problem.
+*Restore retrospectives on agent-authored work.* Add agent-authored work as a standing retrospective item. What worked, what misled, and what should change in the shared context or the spec? This is how individual agent interactions become team learning. Without it, the team keeps meeting the same classes of problem.
 
-*Restore substantive code review.* Not line-by-line review, which will never scale. Review focused on spec adherence, architectural coherence, and system-level consequences. Teams often need coaching on what this looks like. Senior engineers demonstrate what good review looks like in pairing sessions. The practice has to be learned. It does not emerge spontaneously from a policy statement.
+*Restore substantive code review.* Line-by-line review will never scale. Review should concentrate on spec adherence, architectural coherence, and system-level consequences. Teams often need coaching here, and senior engineers can demonstrate good review in pairing sessions. A policy statement will not produce the practice. People have to learn it.
 
-*Restore pair-with-agent for knowledge transfer.* For any team where juniors arrived during the AI-amplified period and did not benefit from the traditional apprenticeship, set up pair-with-agent pairings with seniors observing. This is a structural investment in the next cohort of senior engineers. Skipping it accumulates the damage.
+*Restore pair-with-agent for knowledge transfer.* Where juniors joined during the accelerated period and missed the traditional apprenticeship, pair them with agents while seniors observe. This invests in the next generation of senior engineers, and skipping it lets the damage build.
 
-*Address the top organisational-infrastructure finding.* If the diagnostic identified an organisational infrastructure gap (typically test coverage on critical paths, pipeline test gating, or observability completeness), begin the work of closing it. This is usually a multi-quarter investment. The objective of step 3 is to start it, not complete it.
+*Start on the top organisational infrastructure finding.* If the diagnostic found an infrastructure gap, often critical-path test coverage, pipeline test gating, or observability, begin closing it. This usually takes several quarters. Step 3 only needs to start it.
 
-*Hold at stage 2 across all teams.* Agent autonomy remains at stage 2 throughout this step. Any pressure to restore autonomy before practices are restored is refused. The relaxation is for step 4.
+*Hold agent autonomy at O2.* Every team stays supervised throughout this step. Refuse pressure to restore autonomy before practices are restored. Relaxation belongs to step 4.
 
-**Common resistance patterns and responses.**
+**Common resistance and responses**
 
-*"We're spending too long on internal work and not delivering features."* True, and that is the cost of recovery. The alternative is feature delivery at the current accelerated-but-broken pace, which has already produced the incidents that triggered recovery in the first place.
+*"We're spending too long on internal work and not delivering features."* True, and that is what recovery costs. The alternative is feature delivery at the accelerated, broken pace that caused the incidents.
 
-*"The spec reconstruction feels like academic make-work."* It will, until the first time a team catches a defect during spec reconstruction that would otherwise have reached production. After that it feels different. The first instance usually arrives in the second or third week of step 3.
+*"Spec reconstruction feels like academic make-work."* It will, until a team catches a defect during reconstruction that would otherwise have reached production. We expect the first such catch within the first few weeks of this step, and attitudes tend to change after it.
 
-*"Junior developers are bored."* Juniors paired with agents under senior observation are not bored. They are learning. Juniors running agents on their own are bored and developing bad habits. The difference is the senior's presence.
+*"Junior developers are bored."* Juniors paired with agents under senior observation are learning. Juniors running agents alone get bored and pick up bad habits. The senior's presence makes the difference.
 
-**Evidence of completion.** Exit to step 4 requires:
+**Evidence of completion.** Go to step 4 when all of these hold.
 
-- Every team with specification debt has produced specs for at least the critical paths of their services.
-- Retrospectives have covered agent-authored work for at least two full cycles in every team.
-- Code review practice has visibly shifted - samples reviewed by engineering leadership show focus on spec and architectural issues rather than line-by-line inspection.
-- Apprenticeship pairing is in place for every junior hired during the AI-amplified period.
-- The top organisational-infrastructure finding has a time-bounded delivery plan with a named owner.
+- Every team with specification debt has written specs for at least the critical paths of its services.
+- Every team's retrospectives have covered agent-authored work for at least two full cycles.
+- Code review has visibly changed. Samples reviewed by engineering leadership focus on spec and architecture rather than line-by-line detail.
+- Every junior hired during the accelerated period has apprenticeship pairing in place.
+- The top infrastructure finding has a time-bound delivery plan and a named owner.
 
-**What failure looks like.** Step 3 runs over by more than two weeks with no sign of practices actually changing in team behaviour. Typical cause: the interventions are being performed as compliance rather than adopted as capability. The honest conversation is whether the team can genuinely recover or whether it needs leadership changes.
+**What failure looks like.** Step 3 overruns by more than two weeks with no sign of behaviour changing. The usual cause is interventions performed as compliance instead of adopted as capability. The honest conversation then is whether the team can recover or needs leadership changes.
 
-**Handoff to step 4.** Step 4 begins when team practices are visibly restored in behaviour, not just in policy.
+**Handoff to step 4.** Step 4 starts when team practices have visibly changed in behaviour as well as in policy.
 
 
 ## Step 4: Re-adopt
 
-**Entry criteria.** Team practices restored. Organisational infrastructure work underway. Leadership ready to re-introduce agent autonomy selectively.
+**Entry criteria.** Team practices are restored, infrastructure work is under way, and leadership is ready to reintroduce agent autonomy selectively.
 
-**Expected duration.** Two to three weeks initially, then ongoing for two to four quarters as re-adoption proceeds.
+**Estimated duration.** Two to three weeks to start, then two to four quarters as re-adoption continues.
 
-**Objective.** Re-introduce agent autonomy on the evidence-gated basis the standard adoption sequence prescribes, now with the advantage that the organisation has lived through the failure mode and the case for evidence gating no longer requires abstract persuasion.
+**Objective.** Reintroduce agent autonomy on the evidence-gated basis the standard adoption sequence prescribes. The organisation has now lived through the failure, so the case for gating on evidence no longer needs abstract persuasion.
 
-**Named interventions.**
+**Interventions**
 
-*Identify the first re-adoption candidate.* A team, a service, or a specific kind of work that has: restored practices (step 3 exit criteria met at team level), low risk profile (not financial, not regulated, not safety-critical), and volunteers rather than conscripts. The first re-adoption is a demonstration, not a rollout.
+*Choose the first re-adoption candidate.* A team, service, or kind of work that has restored practices (step 3 criteria met at team level), low risk (not financial, regulated, or safety-critical), and volunteers. The first re-adoption is a demonstration.
 
-*Define the re-adoption hypothesis explicitly.* "We believe that allowing team [X] to operate in [mode] on [work stream] will improve [specific metric] without degrading [specific metric]." Written down. Measured. Reviewed after two sprint cycles.
+*Write the re-adoption hypothesis down.* "We believe that allowing team [X] to work in [mode] on [work stream] will improve [metric] without degrading [metric]." Measure it and review it after two sprints.
 
-*Run the first re-adoption with explicit review.* Engineering leadership reviews progress weekly for the first month. Not micromanagement, but an acknowledgement that this is the test case for the recovery's validity. Problems surface quickly under this attention.
+*Review the first re-adoption closely.* Engineering leadership reviews progress weekly for the first month. This is the test of whether recovery worked, and close attention surfaces problems quickly.
 
-*If the first re-adoption succeeds, expand deliberately.* Second team, third team. Each expansion is its own hypothesis with its own measurement. Pace is determined by the rate at which organisational infrastructure continues to close gaps, not by the appetite for agent use.
+*If it succeeds, expand deliberately.* Add a second team, then a third, each with its own hypothesis and measurement. Let the rate at which infrastructure gaps close set the pace, whatever the appetite for agent use.
 
-*Hand off to the standard adoption sequence.* Once three to five teams have successfully re-adopted and the organisational infrastructure has moved to stage 3, recovery is complete. The engagement either ends or transitions to standard adoption sequence work for the remaining teams.
+*Hand over to the standard adoption sequence.* Recovery is complete once three to five teams have re-adopted successfully and the organisation has reached O3. The engagement then ends or continues as standard adoption work for the remaining teams.
 
-**Common resistance patterns and responses.**
+**Common resistance and responses**
 
-*"Can we go faster now that we've done the work?"* Maybe. The data will tell you. The data has to tell you, because the whole point of recovery is that intuition about readiness was wrong the last time.
+*"Can we go faster now that we've done the work?"* Perhaps. Let the data decide. Recovery happened because intuition about readiness was wrong last time.
 
-*"The first re-adoption is being cautious to the point of ceremony."* Caution is the feature, not the bug. The next re-adoption will be faster because the first one established the pattern.
+*"The first re-adoption is cautious to the point of ceremony."* The caution is deliberate. Later re-adoptions should go faster because the first one set the pattern.
 
-*"Other teams are frustrated that they have to wait."* True, and a reasonable frustration. The order in which teams re-adopt is determined by their step 3 readiness, not by tenure or organisational politics.
+*"Other teams are frustrated at waiting."* That frustration is reasonable. Teams re-adopt in the order of their step 3 readiness, regardless of tenure or politics.
 
-**Evidence of completion.** Recovery is complete when:
+**Evidence of completion.** Recovery is complete when all of these hold.
 
-- Three to five teams have successfully re-adopted without regression of DORA metrics.
-- Organisational infrastructure has moved to at least stage 3.
-- No agent-attributable incidents have occurred in re-adopted teams for at least one quarter.
-- The underwriting pack produced at the start of recovery shows material improvement on measured gaps.
+- Three to five teams have re-adopted without their DORA metrics regressing.
+- The organisation has reached at least O3.
+- Re-adopted teams have had no agent-attributable incidents for at least a quarter.
+- The Underwriting Pack first produced in step 2 shows clear improvement on the measured gaps.
 
-**What failure looks like.** Re-adoption produces a repeat of the original symptoms within the first two cycles. The honest diagnosis is usually that steps 1-3 were executed as theatre rather than as genuine recovery: the organisation did not internalise what had to change. Escalation path: return to step 1, with a shorter stabilisation this time but a more demanding diagnostic, and honest leadership conversation about whether recovery is viable without structural change.
+**What failure looks like.** The original symptoms return within the first two cycles of re-adoption. The usual diagnosis is that steps 1 to 3 were performed as theatre and the organisation did not absorb what had to change. Return to step 1 with a shorter stabilisation, a more demanding diagnostic, and an honest leadership conversation about whether recovery is possible without structural change.
 
 
-## Running the playbook alongside the underwriting pack
+## Running the playbook with the underwriting pack
 
-The recovery playbook produces evidence that the underwriting pack reports. Concretely:
+The playbook produces the evidence the [Underwriting Pack](/playbooks/agentic-ai-for-teams/artefacts/underwriting-pack/) reports.
 
-- Step 1 stabilisation produces the "current exposure" assessment in the risk register.
-- Step 2 diagnostic populates the "controls and gaps" section.
-- Step 3 restoration work appears as "mitigation in progress" against each risk.
-- Step 4 re-adoption measurement populates the "measurement commitment" deliverables.
+- Stabilisation in step 1 produces the current exposure assessment in the risk register.
+- The controls review in step 2 fills the controls and gaps section, and the four axes add the damage findings to the risk register.
+- Restoration work in step 3 appears as mitigation in progress against each risk.
+- Re-adoption measurement in step 4 fills the measurement commitment.
 
-Running these as a single instrument rather than two parallel programmes is the efficiency. Boards see one pack, and engineering leaders work one playbook. The pack is the communication layer over the playbook's evidence.
+Running them as one instrument saves duplicated effort. The board sees one pack, engineering leaders work one playbook, and the pack reports the playbook's evidence.
 
 
 ## Notes on using the playbook
 
-**The playbook is the engagement plan, not a supplement to it.** Clients sometimes ask for the playbook to be embedded in a larger transformation programme. Resist this. The playbook has specific entry criteria and a specific exit point. Embedding it in a broader programme typically corrupts the entry criteria and postpones the exit.
+**The playbook is the engagement plan.** Clients sometimes want it folded into a larger transformation programme. Resist this. The playbook has specific entry criteria and a specific exit, and embedding it in a broader programme tends to blur the first and postpone the second.
 
-**Leadership commitment is the precondition, not the output.** Do not start step 1 without explicit leadership support to reduce agent autonomy. If that support is uncertain, the engagement begins with a political and educational step before the playbook itself can start.
+**Leadership commitment is a precondition.** Do not start step 1 without explicit leadership support for reducing agent autonomy. If that support is uncertain, the engagement starts with political and educational work before the playbook proper.
 
-**The time-boxes are minimums, not targets.** Engagements that finish faster than the ranges above have usually cut a corner. Engagements that finish slower often have a deeper structural issue. Treat overruns as findings in themselves.
+**Treat time-boxes as minimums.** Engagements that finish well inside the ranges have probably cut a corner. Those that overrun often reveal a deeper structural issue. The ranges are estimates, so an early or late finish also tells you something about the estimate.
 
-**Recovery is not one-shot.** Organisations that recover and then slide back into the same pattern are common. The re-adoption step's standing review is not decoration. It is the early-warning system for a second recovery cycle. Treat the first year after recovery exits as maintenance of recovery, not as a return to normal operations.
+**Recovery may not be one-off.** We expect some organisations to recover and then slide back. The standing review in step 4 is the early warning for a second recovery cycle. Treat the first year after recovery as maintaining it.
 
-**Provisional status.** This playbook is drafted from the logic of the remediation sequence in the framework, validated against adjacent practice in delivery improvement and crisis response work, but not yet tested across multiple independent engagements. Treat its specifics as defensible hypotheses rather than proven patterns, and expect refinement with use.
+**Provisional status.** This playbook is drafted from the logic of the remediation sequence and checked against adjacent practice in delivery improvement and crisis response. It has not yet been tested across several independent engagements. Treat its specifics as defensible hypotheses and expect them to change with use.
 
 
 ## Related
 
-- [Framework Part 4: The Adoption Sequence](/playbooks/agentic-ai-for-teams/adoption-sequence/) - the remediation sequence that this playbook operationalises.
-- [Framework Part 3: Maturity Models](/playbooks/agentic-ai-for-teams/maturity-models/) - the stages and modes the playbook moves teams through.
-- [Underwriting Pack](/playbooks/agentic-ai-for-teams/artefacts/underwriting-pack/) - the governance-facing instrument that runs alongside this playbook.
+- [The Adoption Sequence](/playbooks/agentic-ai-for-teams/adoption-sequence/), Part 4 of the framework, sets out the remediation sequence this playbook puts into practice.
+- [Maturity Models](/playbooks/agentic-ai-for-teams/maturity-models/), Part 3, defines the stages and modes the playbook uses.
+- The [Underwriting Pack](/playbooks/agentic-ai-for-teams/artefacts/underwriting-pack/) is the governance instrument that runs alongside this playbook.

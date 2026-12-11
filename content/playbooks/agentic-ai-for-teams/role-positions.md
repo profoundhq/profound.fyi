@@ -1,143 +1,144 @@
 ---
 title: "Role Positions"
 order: 50
-updated: 2026-05-02
+updated: 2026-10-04
 tags:
   - agentic-ai-for-teams
 ---
 
 
-Agentic AI changes how every role on the team operates. But the practice is emergent. Nobody has yet produced the definitive account of how roles reorganise around agentic workflows - the equivalent of Kniberg and Ivarsson's description of Spotify's squad model, derived from observation of what actually works at scale.
+**Mainly for:** Engineering teams and coaches. CTOs should read the sections on junior engineers and quality, which raise decisions only leaders can make.
 
-What we can identify are the **forces** acting on each role: durable pressures that every team will face regardless of tooling, industry, or organisational context. What we cannot yet prescribe are the structural answers. Those will emerge differently in every organisation, and teams that adopt someone else's role template without running their own experiments will repeat the cargo-culting pattern that made "the Spotify Model" a cautionary tale.
+Agentic AI changes how every role on a team works, and the practice is still emerging. Nobody has yet written the definitive account of how roles change around agentic workflows, the equivalent of Kniberg and Ivarsson's description of Spotify's squads, drawn from what actually worked at scale.
 
-This section describes forces, poses diagnostic questions, and flags anti-patterns that are already visible. It does not prescribe target-state role definitions.
+What we can identify are the **forces** acting on each role. These are durable pressures most teams will meet, whatever its tooling, industry, or context. We cannot yet prescribe the structural answers. They will differ between organisations, and teams that copy someone else's role template without running their own experiments will repeat the cargo cult that made "the Spotify Model" a cautionary tale.
 
-## A thinking tool: amplified, automated, irreducibly human
+This part describes the forces, asks diagnostic questions, and names anti-patterns that are already visible. It does not define target roles. It also does not yet cover engineering managers, SRE, security, or platform roles, each of which agents also affect.
 
-For any role, three categories of work shift under Agentic AI:
+## A thinking tool: amplified, automated, and essential to learning
 
-- **Amplified by AI:** work the human still does, but faster and with better inputs because agents assist.
-- **Automated by AI:** work the human should let go of, because agents can do it adequately, and the human's time is better spent elsewhere.
-- **Automated but load-bearing for learning:** work the agent handles well, but that previously served a developmental function. Losing it is an efficiency gain and a capability risk simultaneously.
+Under Agentic AI, the work in any role falls into three categories.
 
-Teams should map their own roles through this lens rather than adopting a generic classification. The third category - automated but load-bearing for learning - is the one most teams miss, and where the most damage accumulates silently.
+- **Amplified by AI.** Work the person still does, faster and with better inputs because agents assist.
+- **Automated by AI.** Work the person should let go, because agents do it well enough and their time is better spent elsewhere.
+- **Automated but essential to learning.** Work agents handle well that used to develop people. Handing it over is an efficiency gain and a capability risk at the same time.
 
-## The specification lifecycle as connective tissue
+Map your own roles through this lens instead of adopting a generic list. Most teams miss the third category, and it is where damage builds up unnoticed.
 
-However roles evolve, the specification hierarchy described in the Specification-Driven Development section gives the team its primary shared artefact. An artefact without clear ownership drifts. As roles change, teams should ensure every stage of this lifecycle has a named owner:
+## The specification lifecycle connects the roles
 
-|Stage|Activity|Questions to ask|
-|---|---|---|
-|**Surface**|Structured conversations (Example Mapping or equivalent) that surface assumptions through concrete examples|Who initiates these? Who has the domain knowledge to challenge assumptions? Is this happening at the right cadence for your agent-assisted delivery speed?|
-|**Specify**|Translate shared understanding into executable BDD scenarios and architectural contracts|Who authors each spec layer? Are the people writing specs the ones who understand the domain, or the ones who understand the tooling? What happens when those are different people?|
-|**Implement**|Agent generates code and TDD-level tests against the spec hierarchy|What level of supervision does your team's current capability require? How do you know?|
-|**Verify**|Confirm agent output satisfies specs, mutation testing, and independent oracle tests on critical paths|Who verifies that agent-generated tests aren't simply confirming the agent's own assumptions? Is anyone checking for what the spec didn't anticipate?|
-|**Evolve**|Update specs when test failures, production incidents, or user research reveal gaps|Who owns this? Does it actually happen, or do specs rot? Is there a standing retrospective question about spec drift?|
+However roles evolve, the specification hierarchy described in [Specification-Driven Development](/playbooks/agentic-ai-for-teams/specification-driven-development/) gives the team its main shared artefact. An artefact nobody owns drifts. As roles change, make sure every stage of the lifecycle has a named owner.
+
+| Stage | Activity | Questions to ask |
+| --- | --- | --- |
+| **Surface** | Structured conversations, such as Example Mapping, that bring assumptions out through concrete examples | Who starts these? Who has the domain knowledge to challenge assumptions? Do they happen often enough for your agent-assisted pace? |
+| **Specify** | Turn shared understanding into executable BDD scenarios and architectural contracts | Who writes each layer? Do the people writing specs understand the domain, or only the tooling? What happens when those are different people? |
+| **Implement** | Agents generate code and TDD-level tests against the hierarchy | How much supervision does your team's current capability need? How do you know? |
+| **Verify** | Confirm agent output satisfies the specs, with mutation testing and independent tests on critical paths | Who checks that agent-generated tests are not just confirming the agent's own assumptions? Is anyone looking for what the spec did not anticipate? |
+| **Evolve** | Update specs when test failures, incidents, or user research reveal gaps | Who owns this? Does it happen, or do specs rot? Is spec drift a standing retrospective question? |
 
 ## Forces acting on product management
 
-**The core pressure:** When development speed is no longer the constraint, specification quality becomes the bottleneck. The product manager's ability to express intent as precise, falsifiable behavioural statements - rather than aspirational narratives - determines how effectively agents can work.
+**The core pressure.** When development speed stops being the constraint, specification quality becomes the bottleneck. How well agents work depends on the product manager's ability to state intent as precise, falsifiable statements about behaviour, as opposed to aspirational narrative.
 
-**The XP analogy:** This resembles the XP on-site customer role, but operating at a cadence that may exceed what any individual can sustain. Whether this is the right framing, or whether the specification responsibility distributes differently in practice, is an open question.
+**The XP comparison.** This resembles XP's on-site customer, at a pace that may be more than any one person can sustain. Whether that comparison holds, or the specification work spreads differently in practice, is still open.
 
-**Diagnostic questions for your team:**
+**Diagnostic questions for your team**
 
-- Can your product manager express acceptance criteria as concrete examples with rules and edge cases, or do they write narrative requirements that engineers must interpret?
-- When the agent asks no clarifying questions mid-session (because it cannot), does the specification contain enough information for the output to be correct? If not, where does the gap sit?
-- Is specification work consuming more PM time than your current capacity allows? If so, does that mean you need more PMs, or that the specification responsibility needs to be shared differently?
-- Are your product managers bottlenecking delivery at the specification stage? How would you know?
+- Can your product manager express acceptance criteria as concrete examples with rules and edge cases, or do they write narrative requirements engineers have to interpret?
+- An agent cannot ask clarifying questions mid-session. Does the specification hold enough information for the output to be correct? If not, where is the gap?
+- Is specification work taking more PM time than you have? If so, do you need more PMs, or should the work be shared differently?
+- Are product managers holding up delivery at the specification stage? How would you know?
 
-**Anti-patterns already visible:**
+**Anti-patterns already visible**
 
-- Engineers writing specs the product manager should own, producing technically precise but domain-impoverished specifications.
-- Product managers continuing to write aspirational user stories while agents need falsifiable behavioural constraints, creating a translation layer that adds latency and loses fidelity.
-- Treating specification writing as a one-time activity rather than a continuous practice that evolves with production feedback.
+- Engineers writing the specs the product manager should own, producing specifications that are technically precise and thin on domain knowledge.
+- Product managers still writing aspirational user stories while agents need falsifiable constraints, which adds a translation step that costs time and loses detail.
+- Treating specification as a one-off task instead of a continuous practice that changes with production feedback.
 
 ## Forces acting on senior engineers
 
-**The core pressure:** If agents write most of the code, the senior engineer's value shifts from implementation skill to architectural judgment and specification quality. Review shifts from "is this code correct line by line?" to "does this system express the right intent, at the right boundaries, with the right constraints?"
+**The core pressure.** If agents write most of the code, a senior engineer's value lies less in implementation skill and more in architectural judgment and specification quality. Review asks whether the system expresses the right intent, at the right boundaries, with the right constraints, more than whether each line is correct.
 
-**The review question:** At volume, line-by-line code review of agent output is neither feasible nor useful. But what replaces it? Spec review is a candidate - get the spec right and the generated code follows. Contract review is another - ensure boundaries and invariants hold. Observable behaviour verification is a third. Your team needs to discover which combination works for your context, codebase, and risk profile.
+**The review question.** At agent volume, line-by-line review is neither feasible nor useful. What replaces it is unclear. Spec review is one candidate, on the basis that a correct spec produces correct code. Contract review, which checks that boundaries and invariants hold, is another. Verifying observable behaviour is a third. Your team has to find the mix that suits its context, codebase, and risk.
 
-**Diagnostic questions for your team:**
+**Diagnostic questions for your team**
 
-- What percentage of your senior engineers' time is spent on implementation versus architectural judgment and specification work? How is that ratio changing?
-- When you review agent-generated code, what are you actually checking? Is that the most valuable use of review time?
-- Can your seniors articulate system-level invariants and architectural contracts precisely enough for agents to respect them? Or are these implicit knowledge that agents cannot access?
-- Are your seniors coaching specification quality across the team, or is that assumed to happen?
+- How much of your seniors' time goes on implementation compared with architecture and specification? How is that changing?
+- When you review agent-generated code, what are you actually checking? Is that the best use of review time?
+- Can your seniors state system invariants and architectural contracts precisely enough for agents to respect them, or do they live in people's heads where agents cannot reach them?
+- Are seniors coaching specification quality across the team, or is that assumed to happen?
 
-**Anti-patterns already visible:**
+**Anti-patterns already visible**
 
-- Seniors spending review time on generated code style rather than structural correctness and intent alignment.
-- Architectural decisions remaining implicit in seniors' heads rather than being expressed as contracts that constrain agent output.
-- Treating agent-generated code as equivalent to human-authored code for review purposes, rather than developing review practices appropriate to machine-generated output at scale.
+- Seniors spending review time on generated code style instead of structure and intent.
+- Architectural decisions staying implicit in seniors' heads instead of becoming contracts that constrain agent output.
+- Reviewing agent-generated code as if a person wrote it, instead of developing review practices suited to machine output at scale.
 
 ## Forces acting on junior engineers
 
-**The core pressure:** Juniors traditionally learned through doing the work that agents now handle. Writing boilerplate teaches what the boilerplate is for. Debugging teaches how systems fail. Manual testing teaches how users interact with software. If agents handle all of that, the apprenticeship pathway breaks.
+**The core pressure.** Juniors used to learn by doing the work agents now handle. Writing boilerplate teaches what it is for. Debugging teaches how systems fail. Manual testing teaches how users behave. If agents do all of that, the apprenticeship breaks.
 
-This is not an argument against agents for juniors. It is a recognition that the learning pathway needs deliberate redesign.
+None of this argues against juniors using agents. It means the learning pathway has to be redesigned on purpose.
 
-**The apprenticeship hypothesis:** One candidate model is XP-style pairing: the junior pairs with the agent while a senior observes and coaches. The senior's job is to help the junior understand why the agent made the choices it did, when to override it, and how to evaluate output critically. This is theoretically grounded in XP pairing practices, but whether it works at the pace and scale of agentic development is unproven. Teams adopting this pattern should treat it as an experiment with explicit success criteria.
+**The apprenticeship hypothesis.** One candidate is XP-style pairing, where the junior pairs with an agent while a senior observes and coaches. The senior helps the junior understand why the agent made its choices, when to override it, and how to judge its output. The idea has a basis in XP pairing. Whether it works at agentic pace and scale is unproven, so treat it as an experiment with explicit success criteria.
 
-**Diagnostic questions for your team:**
+**Diagnostic questions for your team**
 
-- How do your junior engineers currently learn? Map the specific activities. Which ones are being displaced by agents?
-- What compensating practices have you introduced? If the answer is "none," you have a capability pipeline problem that will manifest in 18–24 months.
-- Can your juniors articulate _why_ agent-generated code is structured the way it is, or do they only know _that_ it works?
-- Are your juniors participating in specification conversations (Example Mapping, edge-case analysis), or are they only interacting with agents at the implementation layer?
+- How do your juniors learn today? List the specific activities. Which ones are agents displacing?
+- What have you introduced to compensate? If nothing, expect a capability gap to surface later, when today's juniors are expected to work as seniors.
+- Can your juniors explain why agent-generated code is structured as it is, or only that it works?
+- Do your juniors take part in specification conversations such as Example Mapping and edge-case analysis, or only work with agents at the implementation layer?
 
-**Anti-patterns already visible:**
+**Anti-patterns already visible**
 
-- Treating someone who produces senior-level output with agent assistance as actually senior. The output reflects the agent's capability, not the developer's judgment. Seniority is about judgment, not output.
+- Treating someone who produces senior-level output with agent help as senior. The output reflects the agent's capability. Seniority is about judgment.
 - Juniors accepting agent output uncritically because they lack the experience to evaluate it.
-- Eliminating "junior work" without replacing the learning function that work served.
+- Removing "junior work" without replacing what it taught.
 
-**The career ladder question:** If agents compress the time between "cannot code" and "can produce working software," but do not compress the time needed to develop judgment, taste, and systems thinking, then the junior-to-senior pipeline gets longer in terms of what matters while looking shorter in terms of output. Organisations must build career progression around judgment development, not output volume.
+**The career ladder question.** Agents shorten the time between "cannot code" and "can produce working software." They do not obviously shorten the time it takes to develop judgment, taste, and systems thinking. If so, the path from junior to senior gets longer in what matters while looking shorter in output. Build career progression around judgment, and stop counting output volume as progress.
 
 ## Forces acting on quality
 
-**The core pressure:** QA as a separate verification function existed because of a handoff model - developers write, testers verify. If specifications are precise enough to constrain agents, and agents generate both implementation and tests from those specs, then the standalone verification role dissolves. The quality _function_ does not. It relocates.
+**The core pressure.** QA existed as a separate verification function because of a handoff: developers wrote and testers verified. If specifications are precise enough to constrain agents, and agents generate both implementation and tests from them, the standalone verification role dissolves. The quality function survives in other places.
 
-**Three domains where quality expertise remains essential:**
+**Three areas where quality expertise stays essential**
 
-_Specification quality._ Someone needs to teach teams to write specs that actually constrain agent output - to think in failure modes, boundary conditions, and adversarial inputs. QA professionals already have these skills. The shift is applying them to specs upfront rather than catching defects afterwards.
+*Specification quality.* Someone has to teach teams to write specs that actually constrain agents, thinking in failure modes, boundary conditions, and adversarial inputs. QA professionals already have these skills. The change is applying them to specs before the code exists.
 
-_Eval design._ For non-deterministic systems, someone designs evaluation criteria - relevance thresholds, safety constraints, consistency measures, regression baselines. This is adjacent to traditional test design but conceptually different: "Is this output acceptable?" rather than "Does this output match?"
+*Eval design.* For non-deterministic systems, someone has to design the evaluation criteria: relevance thresholds, safety constraints, consistency measures, and regression baselines. This sits close to test design and asks a different question, whether the output is acceptable instead of whether it matches.
 
-_Production observability._ Catching what the spec didn't anticipate, relocated from pre-deployment testing to production monitoring. This connects to spec evolution: production quality signals feed back into spec updates.
+*Production observability.* Catching what the spec did not anticipate shifts from pre-deployment testing to production monitoring. Production quality signals feed back into spec updates.
 
-**The honest trajectory.** In Team Topologies terms, this is a shift from embedded stream-aligned function to enabling function. The enabling function's natural arc is to succeed itself out of existence as teams internalise the capability. Acknowledging this openly is more respectful to QA professionals than offering "coach" as a permanent landing pad while privately knowing the role is transitional.
+**The likely trajectory.** In Team Topologies terms this is a change from an embedded function to an enabling one. An enabling team's natural course is to make itself unnecessary as other teams absorb the capability. Independent verification on critical paths, described in Specification-Driven Development, may be the part that stays, because its value depends on sitting outside the team. Saying so openly respects QA professionals more than offering "coach" as a permanent role while privately treating it as temporary.
 
-**Diagnostic questions for your team:**
+**Diagnostic questions for your team**
 
-- Who currently owns edge-case thinking on your team? Is it a named responsibility or assumed?
-- Are agent-generated tests being independently validated, or are they confirming the agent's own assumptions?
-- Do you have evaluation criteria for non-deterministic agent outputs? Who designed them?
-- Where does production quality feedback enter your specification lifecycle? If it doesn't, your specs are decaying.
+- Who owns edge-case thinking on your team? Is it a named responsibility or an assumption?
+- Is anyone independently validating agent-generated tests, or do they only confirm the agent's assumptions?
+- Do you have evaluation criteria for non-deterministic output? Who designed them?
+- Where does production quality feedback enter your specification lifecycle? If it does not, your specs are decaying.
 
 ## Forces acting on design
 
-**The core pressure:** Agents can produce design artefacts at volume and maintain design system coherence better than humans across hundreds of screens. The designer's contribution shifts from making things look right to defining what right looks like.
+**The core pressure.** Agents can produce design artefacts at volume and keep a design system consistent across hundreds of screens better than people can. The designer's contribution changes from making things look right to defining what right looks like.
 
-**The specification gap:** A BDD scenario says "when the user submits the form, the system confirms the booking." It says nothing about whether the confirmation feels reassuring, whether the error state is recoverable without anxiety, or whether the flow respects the user's mental model. Design specifications - interaction patterns, design tokens, accessibility constraints, annotated prototypes - are a parallel layer in the spec hierarchy that agents need just as much as behavioural specs. Teams that specify behaviour without specifying experience get functionally correct software that nobody wants to use.
+**The specification gap.** A BDD scenario says "when the user submits the form, the system confirms the booking." It says nothing about whether the confirmation feels reassuring, whether the error state can be recovered from without anxiety, or whether the flow fits the user's mental model. Design specifications (interaction patterns, design tokens, accessibility constraints, and annotated prototypes) form a parallel layer in the spec hierarchy that agents need as much as behavioural specs. Teams that specify behaviour and leave experience unspecified get software that works and that nobody wants to use.
 
-**Service design as a distinct force:** Service design is closer to organisational design than to visual design. It involves understanding systems of human behaviour, institutional constraints, and cross-channel journeys. This work gets more human with Agentic AI, not less.
+**Service design is a separate force.** Service design is closer to organisation design than to visual design. It deals with systems of human behaviour, institutional constraints, and journeys across channels. Agents make this work more human.
 
-**Diagnostic questions for your team:**
+**Diagnostic questions for your team**
 
-- Do your agents receive design specifications alongside behavioural specifications? If not, what governs the experience quality of agent-generated interfaces?
-- Is your design system expressed in tokens and constraints that agents can consume, or in guidelines that require human interpretation?
-- Who evaluates system-level design coherence across agent-generated artefacts?
+- Do your agents get design specifications alongside behavioural ones? If not, what governs the experience quality of the interfaces they generate?
+- Is your design system expressed as tokens and constraints agents can consume, or as guidelines that need human interpretation?
+- Who judges design coherence across agent-generated artefacts?
 
-## Using this section
+## What this asks of you
 
-This section is a diagnostic tool, not a blueprint. The recommended approach:
+Use this part to diagnose your own situation. It is not a blueprint. The forces are durable and the structural answers are unknown, so the right response is experiment.
 
-1. **Map forces to your context.** Which pressures are you already feeling? Which haven't arrived yet?
-2. **Run the diagnostic questions.** Identify where your team has gaps, implicit ownership, or missing compensating practices.
-3. **Design experiments.** Use the Improvement Kata pattern: define a target condition for role capability, understand the current condition, identify obstacles, run small experiments, measure results.
-4. **Share what you learn.** The descriptive case studies that will eventually define how roles work in agentic teams will come from practitioners documenting their experiments, not from consultants prescribing answers.
+**CTOs and engineering leaders.** Two decisions sit with you. Review career progression so that it rewards judgment instead of output volume. Decide openly what happens to quality roles, and tell the people in them.
 
-The forces described here are durable. The structural answers are not yet known. Teams that acknowledge this distinction will adapt faster than teams that adopt a template.
+**Engineering teams.** Map your own roles through the three categories, paying most attention to work that is automated but essential to learning. Work through the diagnostic questions and give every stage of the specification lifecycle a named owner.
+
+**Coaches.** Run the change as experiments using the Improvement Kata: set a target condition for role capability, understand the current condition, find the obstacles, and test small changes. Write up what you learn. The accounts that eventually describe how roles work in agentic teams will come from practitioners doing exactly this.
