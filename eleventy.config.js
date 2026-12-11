@@ -65,6 +65,25 @@ export default function (eleventyConfig) {
   eleventyConfig.amendLibrary("md", (md) => md.use(accessibleTables));
 
   eleventyConfig.addFilter("excerpt", excerpt);
+  // The document types an instrument comes in, each once: ["PDF", "Word"].
+  eleventyConfig.addFilter("fileKinds", (files) => [...new Set(files.map((f) => f.kind))]);
+  // The Instruments search index: the text fields js/instruments/search.js
+  // ranks, plus what a result shows.
+  eleventyConfig.addFilter("instrumentSearchJson", (instruments) =>
+    JSON.stringify(
+      instruments.map((i) => ({
+        slug: i.slug,
+        title: i.title,
+        authors: i.authors,
+        purpose: i.purpose,
+        background: i.background.join(" "),
+        psychometrics: i.psychometrics.join(" "),
+        references: i.references.join(" "),
+        items: i.items,
+        kinds: [...new Set(i.files.map((f) => f.kind))],
+      })),
+    ),
+  );
 
   // Machine-readable laws and the agent skill (lib/laws-data.js)
   eleventyConfig.addFilter("lawsJson", (laws) => lawsJson(laws, site));
