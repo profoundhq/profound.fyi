@@ -1,42 +1,17 @@
 import { QUESTIONS, scoreInventory, determineStyle, encodeAnswers, decodeAnswers } from "./scoring.js";
+import { STYLE_COPY } from "./styles.js";
+import { API, copyButtons, el as node, myResponse, rememberResponse, saveSurvey, savedSurveys } from "../team-surveys/client.js";
+
+const KIND = "communication-styles";
+const teamLink = (id) => `${location.origin}/tools/communication-styles/?team=${encodeURIComponent(id)}`;
+const mapLink = (id) => `${location.origin}/tools/communication-styles/team/?team=${encodeURIComponent(id)}`;
+const manageLink = (id, key) => `${mapLink(id)}#key=${key}`;
+
+// Set when the page is opened from a team link (?team=<id>).
+let team = null;
 
 const STORAGE_KEY = "profound-comm-styles-v1";
 const SVG_NS = "http://www.w3.org/2000/svg";
-
-const STYLE_COPY = {
-  Socialiser: {
-    display: "Promoter/Socialiser",
-    portrait: "Outgoing, enthusiastic, energised by people and possibilities.",
-    selfBestAt: "Generating ideas, building rapport quickly, painting a vision that pulls people in.",
-    selfPrefer: "Conversation, recognition, and room to think out loud. People who match your energy, let you brainstorm, and remember the social side of the work.",
-    bestAt: "Generating excitement, building rapport quickly, painting a vision.",
-    flexToward: "When working with a Promoter/Socialiser, allow time for stories and social warmth before driving to the task. Recognise their contribution out loud."
-  },
-  Relater: {
-    display: "Supporter/Relater",
-    portrait: "Warm, steady, attentive to feelings and group harmony.",
-    selfBestAt: "Listening carefully, building trust, holding the team together when things get hard.",
-    selfPrefer: "A steady pace and time to think before deciding. People who lead with relationships, recognise effort, and avoid pushing for fast decisions.",
-    bestAt: "Listening, supporting others, holding the team together under pressure.",
-    flexToward: "When working with a Supporter/Relater, slow down and signal that you care about the people involved, not just the outcome. Avoid pushing for fast decisions."
-  },
-  Director: {
-    display: "Controller/Director",
-    portrait: "Decisive, results-focused, comfortable taking charge.",
-    selfBestAt: "Cutting through ambiguity, holding the line on outcomes, moving fast, delegating clearly.",
-    selfPrefer: "Brevity and clarity. Options rather than open questions. People who get to the point and let you lead.",
-    bestAt: "Cutting through ambiguity, holding the line on outcomes, moving fast.",
-    flexToward: "When working with a Controller/Director, be brief, be clear, and lead with results. Skip the small talk — bring options, not open questions."
-  },
-  Thinker: {
-    display: "Analyser/Thinker",
-    portrait: "Analytical, precise, motivated by accuracy and quality.",
-    selfBestAt: "Structuring complex problems, spotting flaws, planning thoroughly, building things that hold up.",
-    selfPrefer: "Evidence and time to digest. Space to think things through on your own. People who respect detail and don't rush you into decisions.",
-    bestAt: "Spotting flaws, structuring complex problems, building things that hold up.",
-    flexToward: "When working with an Analyser/Thinker, bring evidence, give them time to digest, and respect their need for detail. Don't rush them into a decision."
-  }
-};
 
 // --- Storage helpers ------------------------------------------------------
 
@@ -309,23 +284,136 @@ function clearUrl() {
 
 // --- Submit flow ----------------------------------------------------------
 
-function submitFlow(form, resultsEl) {
+async function sendToTeam(form, answers) {
+  const status = form.querySelector("[data-cs-send-status]");
+  const name = form.querySelector("#cs-person-name").value.trim();
+  if (!name) {
+    status.textContent = "Add the name your team will see first.";
+    form.querySelector("#cs-person-name").focus();
+    return false;
+  }
+  const button = form.querySelector("[data-cs-submit]");
+  button.disabled = true;
+  status.textContent = "Adding you to the team map…";
+  try {
+    // Taking it again replaces your earlier answers.
+    const previous = myResponse(team.id);
+    if (previous) {
+      await fetch(`${API}/${encodeURIComponent(team.id)}/responses/${previous.responseId}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${previous.editKey}` },
+      });
+    }
+    const response = await fetch(`${API}/${encodeURIComponent(team.id)}/responses`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ answers: encodeAnswers(answers), name }),
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error || "");
+    rememberResponse(team.id, { responseId: body.responseId, editKey: body.editKey });
+    status.textContent = "";
+    return true;
+  } catch (err) {
+    status.textContent = `Your answers could not be sent. ${err.message || ""} Try again in a moment.`;
+    button.disabled = false;
+    return false;
+  }
+}
+
+async function submitFlow(form, resultsEl) {
   const answers = readAnswersFromForm(form);
   if (countAnswered(answers) < 18) return;
+  if (team && !(await sendToTeam(form, answers))) return;
   const totals = scoreInventory(answers);
   const style = determineStyle(totals);
   writeUrl(answers);
   saveAnswers(answers);
   renderResults(resultsEl, totals, style);
+  if (team) {
+    resultsEl.prepend(node("p", { class: "tf-sent" },
+      "You are on the team map for ", team.name, ". ",
+      node("a", { href: mapLink(team.id) }, "See the team map"), "."));
+  }
+}
+
+// --- Team mode ------------------------------------------------------------
+
+function showMine(section) {
+  const mine = savedSurveys(KIND);
+  section.querySelector("[data-cs-mine]").hidden = !mine.length;
+  section.querySelector("[data-cs-mine-list]").replaceChildren(
+    ...mine.map((s) => node("li", {}, node("a", { href: manageLink(s.id, s.key) }, `${s.name}: see the team map`))),
+  );
+}
+
+function setUpCreate(section) {
+  const form = section.querySelector("[data-cs-create]");
+  const status = section.querySelector("[data-cs-create-status]");
+  section.hidden = false;
+  copyButtons(section);
+  showMine(section);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const name = form.elements.name.value.trim();
+    if (!name) {
+      status.textContent = "Give the team a name first.";
+      return;
+    }
+    status.textContent = "Creating…";
+    try {
+      const response = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, type: "styles" }),
+      });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || "");
+      saveSurvey(KIND, { id: body.id, key: body.key, name });
+      section.querySelector("[data-cs-links-name]").textContent = name;
+      section.querySelector("[data-cs-answer-link]").value = teamLink(body.id);
+      section.querySelector("[data-cs-manage-link]").value = manageLink(body.id, body.key);
+      section.querySelector("[data-cs-links]").hidden = false;
+      form.hidden = true;
+      status.textContent = "";
+      showMine(section);
+    } catch (err) {
+      status.textContent = `The team map could not be created. ${err.message || ""} Try again in a moment.`;
+    }
+  });
+}
+
+async function setUpTeam(id, banner, form) {
+  banner.hidden = false;
+  banner.textContent = "Loading the team map…";
+  try {
+    const response = await fetch(`${API}/${encodeURIComponent(id)}`);
+    const body = await response.json();
+    if (!response.ok || body.type !== "styles") throw new Error();
+    team = { id, name: body.name };
+    banner.replaceChildren(
+      "You are taking this for ", node("strong", {}, body.name),
+      ". Your team will see your name and your style on the ",
+      node("a", { href: mapLink(id) }, "team map"),
+      ", but not your answers to each item.",
+    );
+    form.querySelector("[data-cs-name]").hidden = false;
+  } catch {
+    banner.textContent = "This team map could not be found. It may have been deleted, or the link may be incomplete. You can still take the assessment on your own below.";
+  }
 }
 
 // --- Init -----------------------------------------------------------------
 
-function init() {
+async function init() {
   const form = document.getElementById("cs-form");
   const resultsEl = document.getElementById("cs-results");
   const restorePrompt = document.querySelector(".cs-restore-prompt");
   if (!form || !resultsEl) return;
+
+  const teamId = new URL(window.location.href).searchParams.get("team");
+  if (teamId) await setUpTeam(teamId, document.querySelector("[data-cs-banner]"), form);
+  else setUpCreate(document.querySelector("[data-cs-team]"));
 
   form.addEventListener("change", () => updateCounter(form));
   form.addEventListener("submit", (e) => {

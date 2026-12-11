@@ -32,7 +32,7 @@ test("creating a survey returns a public id and a secret key", async () => {
   assert.match(res.body.id, /^[A-Za-z0-9_-]{12}$/);
   assert.ok(res.body.key.length >= 32);
   assert.equal(res.headers.get("cache-control"), "no-store");
-  assert.deepEqual((await call("GET", `/${res.body.id}`)).body, { name: "Platform team" });
+  assert.deepEqual((await call("GET", `/${res.body.id}`)).body, { name: "Platform team", type: "foundations" });
 });
 
 test("the secret key is stored only as a hash", async () => {

@@ -1,0 +1,51 @@
+---
+layout: layouts/page.njk
+title: "Team map"
+description: "A team's communication styles, from the communication styles self-assessment."
+permalink: /tools/communication-styles/team/
+robots: noindex
+eleventyExcludeFromCollections: true
+crumbParent: { name: "Communication styles", url: /tools/communication-styles/ }
+---
+
+<p class="tf-status" aria-live="polite" data-cs-map-status>Loading the team map…</p>
+<noscript><p>The team map needs JavaScript.</p></noscript>
+
+<div data-cs-map hidden>
+  <p class="section-intro" data-cs-map-intro></p>
+
+  <div class="tf-link">
+    <label for="cs-share-link">Send this to anyone on the team who has not taken it yet</label>
+    <div class="tf-link-row"><input type="text" id="cs-share-link" readonly data-cs-share-link><button type="button" class="tf-copy" data-copy="cs-share-link">Copy</button></div>
+  </div>
+
+  <div data-cs-map-empty hidden>
+    <p>Nobody is on the map yet. It fills in as people take the assessment.</p>
+  </div>
+
+  <div data-cs-map-full hidden>
+    <h2>Where everyone sits</h2>
+    <p>Across is how direct people are, from asking and listening to telling and deciding. Up is how open they are, from guarded and task-focused to open and people-focused. Nobody is only one style, and people flex with the situation.</p>
+    <div class="cs-team-quadrant" data-cs-quadrant></div>
+
+    <h2>The styles on this team</h2>
+    <div class="cs-style-cards cs-team-styles" data-cs-styles></div>
+
+    <h2>Talking about it as a team</h2>
+    <p>Go round the team and ask each person whether their style sounds right, and what helps them do their best work. Then talk about the pairs who find each other hardest to work with: they are usually on opposite corners of the map.</p>
+  </div>
+
+  <div data-cs-me hidden>
+    <h2>Your place on the map</h2>
+    <p>You can take yourself off the map at any time.</p>
+    <p><button type="button" class="tf-delete" data-cs-remove-me>Remove me from the map</button> <span class="tf-status" aria-live="polite" data-cs-remove-status></span></p>
+  </div>
+
+  <div data-cs-manage hidden>
+    <h2>Managing the map</h2>
+    <p>You created this map, so you can remove anyone from it, or delete it with every answer. The links will stop working.</p>
+    <p><button type="button" class="tf-delete" data-cs-delete>Delete this team map</button> <span class="tf-status" aria-live="polite" data-cs-delete-status></span></p>
+  </div>
+</div>
+
+<script type="module" src="/js/communication-styles/team.js"></script>

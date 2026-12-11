@@ -1507,3 +1507,41 @@
   .tf-pyramid { --step: 1.4rem; }
   .tf-pyramid li { font-size: var(--type-small); padding-block: 0.55rem; }
 }
+
+/* Communication styles team map (reuses the cs- quadrant and tf- team styles) */
+
+.cs-team-map { max-width: 34rem; }
+
+.cs-map-name {
+  font-size: 3.2px;
+  font-family: var(--font-sans);
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--colour-bg);
+  stroke-width: 0.8px;
+}
+
+.cs-map-name-me { font-weight: 700; }
+
+.cs-quad-dot-me {
+  fill: var(--colour-bg);
+  stroke: var(--colour-fg);
+  stroke-width: 0.8;
+}
+
+.cs-team-names { font-weight: 600; }
+
+.cs-person-name { margin-bottom: var(--space-4); }
+
+.cs-manage-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.cs-manage-list li + li { margin-top: var(--space-2); }
+
+.cs-manage-list .tf-delete {
+  font-size: var(--type-small);
+  padding: var(--space-1) var(--space-2);
+  margin-left: var(--space-2);
+}

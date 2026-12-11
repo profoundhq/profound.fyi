@@ -19,6 +19,7 @@ const PAGES = [
   ["analytics", "/", "consent"],
   ["deck", "/playbooks/beat-network/overview/"],
   ["tool", "/tools/communication-styles/"],
+  ["team map", "/tools/communication-styles/team/?team=abcdefghijkl"],
   ["survey tool", "/tools/learning-culture/?a=44444444444444444444444444444444444444444444444"],
   ["team survey", "/tools/team-foundations/"],
   ["personality test", "/tools/big-five/?a=34343434343434343434343434343434343434343434343434"],
