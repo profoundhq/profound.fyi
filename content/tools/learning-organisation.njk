@@ -1,0 +1,94 @@
+---
+layout: layouts/page.njk
+title: "Learning organisation survey"
+description: "25 statements on how you and your team learn, across five disciplines: personal mastery, mental models, shared vision, team learning, and systems thinking."
+permalink: /tools/learning-organisation/
+order: 50
+---
+
+<section class="cs-intro">
+  <p>Twenty-five statements about how you and your team learn. They cover five disciplines: personal mastery, mental models, shared vision, team learning, and systems thinking. It takes about five minutes. Answer for how things are now, not how you would like them to be.</p>
+  <p>Your answers stay in your browser. Nothing is sent anywhere.</p>
+</section>
+
+<p class="cs-restore-prompt" hidden><a href="#" data-lo-restore>Restore your last answers</a></p>
+
+<form id="lo-form" class="cs-form" novalidate>
+  {% for dim in learningOrganisation.dimensions %}
+  <section class="lc-dimension" aria-labelledby="lo-dim-{{ dim.id }}">
+    <h2 id="lo-dim-{{ dim.id }}">{{ dim.name }}</h2>
+    <p class="lc-dimension-summary">{{ dim.summary }}</p>
+    <ol class="cs-items" start="{{ dim.questions[0].id }}">
+      {% for q in dim.questions %}
+      <li class="lc-item">
+        <fieldset>
+          <legend class="lc-statement"><span class="lc-number">{{ q.id }}.</span> {{ q.text }}</legend>
+          <div class="lc-scale-row">
+            <span class="lc-scale-end" aria-hidden="true">Disagree</span>
+            <div class="cs-scale">
+              {% for label in learningOrganisation.scale %}
+              <label class="cs-scale-option">
+                <input type="radio" name="q{{ q.id }}" value="{{ loop.index }}">
+                <span class="visually-hidden">{{ label }}</span>
+                <span class="cs-scale-dot" aria-hidden="true"></span>
+              </label>
+              {% endfor %}
+            </div>
+            <span class="lc-scale-end" aria-hidden="true">Agree</span>
+          </div>
+        </fieldset>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+
+  <div class="cs-form-footer">
+    <p class="cs-counter" aria-live="polite"><span data-lo-counter>0</span> of {{ learningOrganisation.total }} answered</p>
+    <button type="submit" class="cs-submit" data-lo-submit disabled aria-describedby="lo-submit-help">See your profile</button>
+    <p id="lo-submit-help" class="cs-submit-help">Answer all {{ learningOrganisation.total }} statements to see your profile.</p>
+  </div>
+</form>
+
+<section id="lo-results" class="cs-results" aria-live="polite" hidden>
+  <h2>Your learning organisation profile</h2>
+  <p>Each score is an average from 1 (strongly disagree) to 5 (strongly agree). There is no benchmark. Compare your scores with your team's, or with your own next time.</p>
+  <dl class="lc-scores" data-lo-scores></dl>
+  <p>Systems thinking is listed last because it ties the other four together. A team that scores well on the rest but low on systems thinking tends to fix symptoms one at a time.</p>
+
+  <h3>Where to start</h3>
+  <p data-lo-weakest></p>
+  <ul class="lc-practices" data-lo-practice-list></ul>
+
+  <h3>Measuring it properly</h3>
+  <p>This survey is a starting point for a conversation, not a validated measure. For a rigorous measure, use a research instrument from the <a href="/tools/instruments/">instruments catalogue</a>.</p>
+  <ul class="lc-practices" data-lo-instrument-list></ul>
+  <p data-lo-no-instrument hidden></p>
+
+  {% for dim in learningOrganisation.dimensions %}
+  <template data-lo-practices="{{ dim.id }}">
+    {% for slug in dim.practices %}{% for item in collections["continuous-learning"] %}{% if item.fileSlug == slug %}
+    <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+    {% endif %}{% endfor %}{% endfor %}
+    {% for link in dim.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}
+  </template>
+  <template data-lo-instruments="{{ dim.id }}" data-name="{{ dim.name }}">
+    {% for i in dim.instruments %}<li><a href="{{ i.url }}">{{ i.title }}</a></li>{% endfor %}
+  </template>
+  {% endfor %}
+
+  <h3>The statements that scored lowest</h3>
+  <ol class="lc-lowest" data-lo-lowest></ol>
+
+  <h3>Using it with a team</h3>
+  <p>Shared vision, team learning, and systems thinking belong to the team, so one person's answers say little on their own. Ask everyone to take the survey alone, then compare scores together. Where people answered very differently, ask what each of them had in mind.</p>
+  <p>Your answers are saved in this page's address, so you can bookmark it and compare next time. Anyone you send the link to will see your answers.</p>
+
+  <p class="cs-actions"><a href="#" data-lo-reset>Start over</a></p>
+</section>
+
+<footer class="cs-credit">
+  <p>The five disciplines are from Peter M. Senge, <cite>The Fifth Discipline: The Art and Practice of the Learning Organization</cite> (Doubleday, 1990). The statements and suggestions are written for this site. This is not Senge's own assessment, and it is not connected with him or his publishers.</p>
+</footer>
+
+<script type="module" src="/js/learning-organisation/app.js"></script>
