@@ -1388,3 +1388,122 @@
 }
 
 .bf-questions { margin-top: 0; }
+
+/* The team foundations pyramid: an ordered list, base first, drawn bottom up */
+
+.tf-pyramid-wrap {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  grid-template-areas: "arrow pyramid" ". start";
+  column-gap: var(--space-2);
+  max-width: 38rem;
+  margin: var(--space-5) 0;
+}
+
+.tf-pyramid-wrap > div:last-child { grid-area: pyramid; display: contents; }
+
+.tf-pyramid {
+  grid-area: pyramid;
+  --step: 2.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.tf-pyramid li {
+  width: calc(100% - var(--i) * var(--step));
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 0.7rem calc(var(--step) / 2 + 0.5rem);
+  clip-path: polygon(calc(var(--step) / 2) 0, calc(100% - var(--step) / 2) 0, 100% 100%, 0 100%);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tf-pyramid li:nth-child(1) { background: #1a1a1a; color: #fff; }
+.tf-pyramid li:nth-child(2) { background: #333; color: #fff; }
+.tf-pyramid li:nth-child(3) { background: #4d4d4d; color: #fff; }
+.tf-pyramid li:nth-child(4) { background: #666; color: #fff; }
+.tf-pyramid li:nth-child(5) { background: #9a9a9a; color: #1a1a1a; }
+.tf-pyramid li:nth-child(6) { background: #c4c4c4; color: #1a1a1a; }
+
+.tf-pyramid-arrow {
+  grid-area: arrow;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tf-pyramid-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0.35rem;
+  top: 0.5rem;
+  bottom: 0.25rem;
+  border-left: 2px solid var(--colour-muted);
+}
+
+.tf-pyramid-arrow::before {
+  content: "";
+  position: absolute;
+  right: calc(0.35rem - 6px);
+  top: 0;
+  border: 7px solid transparent;
+  border-top: 0;
+  border-bottom: 11px solid var(--colour-muted);
+}
+
+.tf-pyramid-arrow span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: var(--type-small);
+  color: var(--colour-muted);
+  white-space: nowrap;
+}
+
+.tf-pyramid-start {
+  grid-area: start;
+  margin: var(--space-2) 0 0;
+  text-align: center;
+  font-size: var(--type-small);
+  font-weight: 600;
+}
+
+.tf-pyramid-start::before { content: "▲ "; }
+
+/* Results: each layer shaded by its score */
+.tf-pyramid li.tf-layer-strong { background: #1a1a1a; color: #fff; }
+.tf-pyramid li.tf-layer-watch { background: #9a9a9a; color: #1a1a1a; }
+.tf-pyramid li.tf-layer-needs-work { background: #a33a1f; color: #fff; }
+
+.tf-layer-score { font-weight: 400; }
+
+.tf-pyramid-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: 0;
+  margin: 0 0 var(--space-5);
+  list-style: none;
+  font-size: var(--type-small);
+}
+
+.tf-pyramid-legend li::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  vertical-align: -0.05em;
+  background: var(--swatch);
+}
+
+@media (max-width: 30rem) {
+  .tf-pyramid { --step: 1.4rem; }
+  .tf-pyramid li { font-size: var(--type-small); padding-block: 0.55rem; }
+}

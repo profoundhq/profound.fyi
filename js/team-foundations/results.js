@@ -2,7 +2,7 @@
 // stays after the #, so it is never sent to the server as part of the address
 // or passed on as a referrer. It goes only in the Authorization header.
 import { SCALE, dividedStatements, lowestStatements } from "./survey.js";
-import { API, answerLink, el, forgetSurvey, renderFocus, renderScores } from "./render.js";
+import { API, answerLink, el, forgetSurvey, renderFocus, renderPyramid, renderScores } from "./render.js";
 
 function statementItem(s) {
   const counts = s.counts
@@ -51,8 +51,9 @@ async function init() {
     const { summary } = data;
     page.querySelector("[data-tf-summary]").hidden = false;
     const scores = Object.fromEntries(Object.entries(summary.foundations).map(([dim, d]) => [dim, d.score]));
+    renderPyramid(page.querySelector("[data-tf-pyramid]"), scores, summary.focus.id);
     renderScores(page.querySelector("[data-tf-team-scores]"), scores, summary.foundations);
-    renderFocus(page.querySelector("[data-tf-team-focus]"), page.querySelector("[data-tf-team-ideas]"), summary.focus, " for the team as a whole");
+    renderFocus(page.querySelector("[data-tf-team-focus]"), page.querySelector("[data-tf-team-ideas]"), summary.focus, " for the team as a whole", page.querySelector("[data-tf-team-links]"));
     page.querySelector("[data-tf-lowest]").replaceChildren(...lowestStatements(summary, 3).map(statementItem));
     const divided = dividedStatements(summary, 3);
     page.querySelector("[data-tf-divided-section]").hidden = !divided.length;

@@ -84,19 +84,21 @@ order: 30
   <p class="tf-sent" data-tf-sent hidden></p>
   <h2>Your view of the team</h2>
   <p>Each score is an average from 1 (strongly disagree) to 5 (strongly agree). Below 3.5 is a foundation that needs work. They are in the model's order, from the foundation up.</p>
+  <div data-tf-pyramid></div>
   <dl class="lc-scores" data-tf-scores></dl>
 
   <h3>Where to start</h3>
   <p data-tf-focus></p>
   <ul data-tf-ideas></ul>
+  <div data-tf-links></div>
 
   <p class="cs-actions"><a href="#" data-tf-reset>Start over</a></p>
 </section>
 
 <section class="tf-about" aria-labelledby="tf-about-heading">
   <h2 id="tf-about-heading">How the model works</h2>
-  <p>The six foundations draw on two models that agree on where to start. Patrick Lencioni describes a pyramid: trust lets people disagree openly, open disagreement leads to decisions people really commit to, commitment means people can hold each other to account, and accountability keeps everyone focused on shared results. Google's Project Aristotle studied more than 180 of its own teams and found that psychological safety mattered more than anything else, followed by dependability, structure and clarity, meaning, and impact.</p>
-  <p>So the foundations run from safety at the base to results at the top. Start with the lowest foundation that needs work, even if a higher one scores worse, because the ones above depend on it.</p>
+  {% include "partials/foundations-pyramid.njk" %}
+  <p>Each foundation builds on the one below. Start with the lowest one that needs work, even if a higher one scores worse.</p>
 
   <h2>What is stored</h2>
   <p>On your own, your answers stay in your browser and nothing is sent anywhere. In a team survey, your answers are sent to this site and stored with the team's survey, without your name or anything else about you. The person with the results link sees only averages, ranges, and how many people chose each answer, and only once at least {{ teamFoundations.minResponses }} people have answered. They can delete the survey and every answer at any time.</p>

@@ -15,6 +15,13 @@ export const FOUNDATIONS = [
     id: "safety",
     name: "Psychological safety",
     summary: "Whether people can admit mistakes, ask for help, and take risks without fear of how it looks.",
+    links: [
+      { title: "Asking for help", url: "/continuous-learning/asking-for-help/" },
+      { title: "Blameless post-mortems", url: "/continuous-learning/blameless-post-mortems/" },
+      { title: "Team health checks", url: "/continuous-learning/team-health-checks/" },
+      { title: "Communication styles self-assessment", url: "/tools/communication-styles/" },
+      { title: "Team learning and psychological safety survey, to measure safety in more depth", url: "/tools/instruments/team-learning-and-psychological-safety-survey/" },
+    ],
     ideas: [
       "Have the team lead go first in admitting a mistake or a gap in their knowledge, so others see it is safe.",
       "When someone brings bad news or a mistake, respond with curiosity and thanks before anything else.",
@@ -25,6 +32,12 @@ export const FOUNDATIONS = [
     id: "conflict",
     name: "Healthy conflict",
     summary: "Whether the team debates ideas openly and gets the difficult issues on the table, rather than keeping an artificial peace.",
+    links: [
+      { title: "Retrospectives", url: "/continuous-learning/retrospectives/" },
+      { title: "Group problem-solving", url: "/continuous-learning/group-problem-solving/" },
+      { title: "Giving and receiving feedback", url: "/continuous-learning/giving-and-receiving-feedback/" },
+      { title: "Team coaching", url: "/continuous-learning/team-coaching/" },
+    ],
     ideas: [
       "Name one person in each meeting to draw out disagreements that are being avoided, and thank people when they raise one.",
       "Agree as a team what good debate looks like here, and what crosses the line into personal attack.",
@@ -35,6 +48,11 @@ export const FOUNDATIONS = [
     id: "clarity",
     name: "Clarity and commitment",
     summary: "Whether roles, plans, and goals are clear, and decisions get made and have the whole team behind them.",
+    links: [
+      { title: "Run an inception, from the Enabling Teams playbook", url: "/playbooks/enabling-teams/run-an-inception/" },
+      { title: "The OKRs playbook", url: "/playbooks/okrs/" },
+      { title: "Workshops", url: "/continuous-learning/workshops/" },
+    ],
     ideas: [
       "End every meeting by saying back what was decided, who will do what, and what each person will tell others.",
       "Write down the team's goals and who owns what, and keep them where everyone can see them.",
@@ -45,6 +63,11 @@ export const FOUNDATIONS = [
     id: "dependability",
     name: "Dependability and accountability",
     summary: "Whether people do what they say they will, and hold each other to account when work or behaviour lets the team down.",
+    links: [
+      { title: "Giving and receiving feedback", url: "/continuous-learning/giving-and-receiving-feedback/" },
+      { title: "Peer review", url: "/continuous-learning/peer-review/" },
+      { title: "Retrospectives", url: "/continuous-learning/retrospectives/" },
+    ],
     ideas: [
       "Agree the standards of work and behaviour you expect from each other, and write them down.",
       "Review progress against commitments together, briefly and often, so slipping is visible early.",
@@ -55,6 +78,12 @@ export const FOUNDATIONS = [
     id: "meaning",
     name: "Meaning",
     summary: "Whether the work matters to the people doing it.",
+    links: [
+      { title: "1-1 coaching", url: "/continuous-learning/one-to-one-coaching/" },
+      { title: "Mentoring", url: "/continuous-learning/mentoring/" },
+      { title: "Hack days", url: "/continuous-learning/hack-days/" },
+      { title: "The Jobs to Be Done playbook", url: "/playbooks/jobs-to-be-done/" },
+    ],
     ideas: [
       "Talk one to one about what each person wants from their work, and match work to it where you can.",
       "When planning work, say why it matters and who it is for, not only what it is.",
@@ -65,6 +94,12 @@ export const FOUNDATIONS = [
     id: "impact",
     name: "Impact and results",
     summary: "Whether the team can see its work making a difference, and puts its shared goals ahead of individual status.",
+    links: [
+      { title: "Demos", url: "/continuous-learning/demos/" },
+      { title: "Experiments", url: "/continuous-learning/experiments/" },
+      { title: "The OKRs playbook", url: "/playbooks/okrs/" },
+      { title: "The Jobs to Be Done playbook", url: "/playbooks/jobs-to-be-done/" },
+    ],
     ideas: [
       "Make the team's results visible, in one place, and review them together on a regular rhythm.",
       "Hear directly from the people your work is for, and share what they say with the whole team.",
