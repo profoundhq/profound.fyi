@@ -79,7 +79,7 @@ Four practices address this.
 
 **Who can block a merge.** Teams have to decide whether an agent reviewer can block a change or only advise. Both choices cost something. An advisory agent keeps a human as the gate, which keeps accountability clear and leaves review paced by people at a time when agents produce more changes than people can read closely. A blocking agent keeps pace with production, and the review it gives comes from the same model family as the code unless the team deliberately chooses otherwise. Neither is right in general. Decide it for each risk class, write the decision down, and revisit it when the volume of agent-authored changes grows. This is a decision point and not a recommendation.
 
-Tests used as specification need the accountability of a specification. Tests written inside the loop they verify record what the implementation does, which is a different thing from what it should do. Telling the two apart is an organisational capability that tooling cannot supply.
+Tests used as specification need the accountability of a specification. Tests written inside the loop they verify are not specifications. They are implementation notes dressed as assertions. Telling the two apart is an organisational capability that tooling cannot supply.
 
 ## Emerging tooling
 
