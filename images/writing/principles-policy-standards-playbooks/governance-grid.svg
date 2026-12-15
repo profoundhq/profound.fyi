@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" font-family="IBM Plex Sans, -apple-system, Helvetica, Arial, sans-serif">
+<title>How binding each governance artefact is, against how specific it is</title>
+<desc>A grid with three rows, binding, presumed, and advisory, and three columns, abstract, specific on outcome, and specific on method. Policy and standards are binding. Mandated method, binding and specific on method, is marked as the trap. A Way wraps the presumed row and holds rational defaults, which are specific on method. Principles and playbooks are advisory. Policy leads to standards. Mandated method relaxes to rational defaults. Defaults harden into standards. Playbooks are codified into defaults. Principles emerge from the Way.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1a1a1a"/></marker></defs>
+<rect width="700" height="450" fill="#fff"/>
+<g font-size="13" fill="#555" text-anchor="middle">
+<text x="215" y="52">Abstract</text><text x="395" y="52">Specific on outcome</text><text x="575" y="52">Specific on method</text>
+</g>
+<g font-size="15" font-weight="600" fill="#1a1a1a" dominant-baseline="central">
+<text x="30" y="120">Binding</text><text x="30" y="240">Presumed</text><text x="30" y="360">Advisory</text>
+</g>
+<g text-anchor="middle" dominant-baseline="central">
+<rect x="140" y="80" width="150" height="80" rx="6" fill="#f6f6f3" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="215" y="110" font-size="15" font-weight="600" fill="#1a1a1a">Policy</text><text x="215" y="133" font-size="13" fill="#555">Must and must not</text>
+<rect x="320" y="80" width="150" height="80" rx="6" fill="#f6f6f3" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="395" y="110" font-size="15" font-weight="600" fill="#1a1a1a">Standards</text><text x="395" y="133" font-size="13" fill="#555">Non-negotiables</text>
+<rect x="500" y="80" width="150" height="80" rx="6" fill="#fff" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="575" y="110" font-size="15" font-weight="600" fill="#555">Mandated method</text><text x="575" y="133" font-size="13" fill="#555">The trap</text>
+<rect x="500" y="200" width="150" height="80" rx="6" fill="#1a1a1a" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="575" y="230" font-size="15" font-weight="600" fill="#fff">Rational defaults</text><text x="575" y="253" font-size="13" fill="#e5e5e5">Deviate with reason</text>
+<rect x="140" y="320" width="150" height="80" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="215" y="350" font-size="15" font-weight="600" fill="#1a1a1a">Principles</text><text x="215" y="373" font-size="13" fill="#555">Described afterwards</text>
+<rect x="500" y="320" width="150" height="80" rx="6" fill="#fff" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="575" y="350" font-size="15" font-weight="600" fill="#1a1a1a">Playbooks</text><text x="575" y="373" font-size="13" fill="#555">Proven ways, optional</text>
+</g>
+<rect x="130" y="190" width="530" height="100" rx="10" fill="none" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="152" y="228" font-size="15" font-weight="600" fill="#1a1a1a" dominant-baseline="central">A Way</text>
+<text x="152" y="251" font-size="13" fill="#555" dominant-baseline="central">Holds the loop</text>
+<g stroke="#1a1a1a" stroke-width="1.5" fill="none">
+<line x1="292" y1="120" x2="316" y2="120" marker-end="url(#arrow)"/>
+<line x1="575" y1="162" x2="575" y2="196" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<line x1="515" y1="198" x2="462" y2="165" marker-end="url(#arrow)"/>
+<line x1="575" y1="318" x2="575" y2="284" marker-end="url(#arrow)"/>
+<line x1="215" y1="292" x2="215" y2="316" marker-end="url(#arrow)"/>
+</g>
+<g font-size="13" fill="#555" dominant-baseline="central">
+<text x="585" y="179">relax to</text>
+<text x="462" y="175" text-anchor="end">harden into</text>
+<text x="585" y="304">codified into</text>
+<text x="225" y="304">emerge as</text>
+</g>
+</svg>
