@@ -1,6 +1,6 @@
 ---
 title: Principles, policy, standards, playbooks, and a Way
-date: 2026-12-15
+date: 2026-06-15
 summary: How the artefacts of governance relate, why playbooks should feed standards rather than the other way round, and where a Way of rational defaults fits.
 ---
 
